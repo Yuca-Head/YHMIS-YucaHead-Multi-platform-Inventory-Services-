@@ -11,6 +11,8 @@ using Microsoft.Extensions.DependencyInjection;
 using YHMIS.AvaloniaUI.Mobile.Views;
 using YHMIS.AvaloniaUI.Abstractions;
 using Host = YHMIS.AvaloniaUI.HostAppBuilder;
+using System.Threading.Tasks;
+using YHMIS.AvaloniaUI.Messages;
 
 namespace YHMIS.AvaloniaUI.Android
 {
@@ -19,11 +21,24 @@ namespace YHMIS.AvaloniaUI.Android
     {
         protected Application(nint javaReference, JniHandleOwnership transfer) : base(javaReference, transfer)
         {
+            AppInitializationFailed.OnFailure += LogMessage;
+            
+
             Host.ViewLocator = new ViewLocator();
             Host.CreateBuilder([]);
-            Host.RegisterService(x => x.AddTransient<IMainView, MainView>());
+            Host.ConfigureServices(RegisterServices);
             Host.Build();
+
         }
+
+        private static void LogMessage(AppInitializationFailed initializationFailed)
+        => Log.Debug("YHMIS", initializationFailed.GetMessage);
+
+        private static void RegisterServices(IServiceCollection services)
+        {
+            services.AddTransient<IMainView, MainView>();
+        }
+        
 
         protected override AppBuilder CustomizeAppBuilder(AppBuilder builder)
         {

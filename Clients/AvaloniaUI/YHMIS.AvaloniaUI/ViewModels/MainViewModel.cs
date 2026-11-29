@@ -10,6 +10,7 @@ public partial class MainViewModel : ViewModelBase
         Login = login;
     }
 
+
     [ObservableProperty]
     public partial string Greeting { get; set; } = "Welcome to Avalonia!";
 

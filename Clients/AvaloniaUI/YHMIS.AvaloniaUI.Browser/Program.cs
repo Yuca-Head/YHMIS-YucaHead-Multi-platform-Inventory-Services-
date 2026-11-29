@@ -2,6 +2,7 @@
 using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Browser;
+using YHMIS.AvaloniaUI;
 using YHMIS.AvaloniaUI.Browser;
 
 internal sealed partial class Program

@@ -5,6 +5,7 @@ using YHMIS.AvaloniaUI.Mobile;
 using YHMIS.AvaloniaUI.Mobile.Views;
 using YHMIS.AvaloniaUI;
 using static YHMIS.AvaloniaUI.HostAppBuilder;
+using YHMIS.AvaloniaUI.Abstractions;
 
 namespace YHMIS.AvaloniaUI.Mobile;
 
@@ -20,17 +21,22 @@ sealed class Program
     [STAThread]
     public static void Main(string[] args) 
     { 
-        CreateBuilder(args);
-
-
         BuildAvaloniaApp()
         .StartWithClassicDesktopLifetime(args);    
     }
     
     // Avalonia configuration, don't remove; also used by visual designer.
     public static AppBuilder BuildAvaloniaApp()
-        => AppBuilder.Configure<App>()
+    {
+        //For Previewer
+        HostAppBuilder.ViewLocator = new ViewLocator();
+        CreateBuilder([]);
+        ConfigureServices(x => x.AddTransient<IMainView, MainView>());
+        Build();
+        
+        return AppBuilder.Configure<App>()
             .UsePlatformDetect()
             .WithInterFont()
             .LogToTrace();
+    }
 }

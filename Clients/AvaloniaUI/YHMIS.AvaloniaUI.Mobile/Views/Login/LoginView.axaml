@@ -18,7 +18,7 @@
             <Setter Property="Padding" Value="14,0" />
         </Style>
 
-        <Style Selector="TextBox.LoginInput:focus /template/ Border#PART_BorderElement">
+        <Style Selector="TextBox.LoginInput:sfocus /template/ Border#PART_BorderElement">
             <Setter Property="BorderBrush" Value="#3FA39C" />
             <Setter Property="BorderThickness" Value="2" />
         </Style>
@@ -48,49 +48,32 @@
     <Grid Background="White"
         RowDefinitions="*,Auto,*">
 
-        <StackPanel Grid.Row="1"
-                    Margin="22.0">
+        <StackPanel Grid.Row="1" Margin="22.0">
 
-            <StackPanel Orientation="Horizontal"
-                        Spacing="5">
+            <StackPanel Orientation="Horizontal" Spacing="5">
 
-                    <Border Width="12"
-                            Height="12"
-                            CornerRadius="3"
-                            Background="#1F6F6B"/>
-                <TextBlock Text="YHMIS"
-                            FontSize="18"
-                            FontWeight="Bold"
-                            Foreground="#263238"/>
+                <Border Width="12" Height="12" CornerRadius="3"
+                Background="#1F6F6B"/>
+                <TextBlock Text="YHMIS" FontSize="18" FontWeight="Bold"
+                Foreground="#263238"/>
             </StackPanel>
 
-            <TextBlock Text="Frase"
-                    FontSize="10"
-                    Foreground="#52636D"
-                    Margin="0,2,0,0"/>
+            <TextBlock Text="Frase" FontSize="10" Foreground="#52636D"
+            Margin="0,2,0,0"/>
                     
-                <StackPanel Margin="0,20,0,0"
-                            Spacing="10">
+            <StackPanel Margin="0,20,0,0" Spacing="10">
 
-                    <StackPanel Spacing="5">
-                        <TextBlock Text="Correo"
-                                    FontSize="9"
-                                    Foreground="#52636D"/>
+                <StackPanel Spacing="5">
+                    <TextBlock Text="Correo" FontSize="9" Foreground="#52636D"/>
 
-                        <TextBox Classes="LoginInput"
-                                PlaceholderText="Ingrese su correo"/>
-                    </StackPanel>
+                    <TextBox Classes="LoginInput" PlaceholderText="Ingrese su correo"/>
+                </StackPanel>
                     <StackPanel Spacing="5">
-                        <TextBlock Text="Contraseña"
-                                    FontSize="9"
-                                    Foreground="#52636D"/>
+                        <TextBlock Text="Contraseña" FontSize="9" Foreground="#52636D"/>
                                     
-                        <TextBox Classes="LoginInput"
-                                PlaceholderText="Ingrese su contraseña"/>
+                        <TextBox Classes="LoginInput" PlaceholderText="Ingrese su contraseña"/>
                         </StackPanel>
-                            <Button Classes="PrimaryButton"
-                                    Content="Entrar"
-                                    Margin="0,2,0,0"/>
+                            <Button Classes="PrimaryButton" Content="Entrar" Margin="0,2,0,0"/>
                         
                 </StackPanel>
                 

@@ -48,6 +48,7 @@
         <Project Path="Clients/AvaloniaUI/YHMIS.AvaloniaUI.iOS/YHMIS.AvaloniaUI.iOS.csproj">
             <Deploy />
         </Project>
+        <Project Path="Clients/AvaloniaUI/YHMIS.AvaloniaUI.Mobile.Previewer/YHMIS.AvaloniaUI.Mobile.Previewer.csproj" />
         <Project Path="Clients/AvaloniaUI/YHMIS.AvaloniaUI.Mobile/YHMIS.AvaloniaUI.Mobile.csproj" />
         
         <Project Path="Clients/AvaloniaUI/YHMIS.AvaloniaUI/YHMIS.AvaloniaUI.csproj" />

@@ -17,7 +17,6 @@ public class ViewLocator : IDataTemplate
 {
     public Control? Build(object? param)
     {
-        System.Console.WriteLine("Runned");
         if (param is null)
             return null;
 

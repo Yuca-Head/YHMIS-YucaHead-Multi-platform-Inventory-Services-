@@ -1,5 +1,6 @@
 ﻿using System;
 using Avalonia;
+using Avalonia.Controls;
 using Microsoft.Extensions.DependencyInjection;
 using YHMIS.AvaloniaUI.Abstractions;
 using YHMIS.AvaloniaUI.Desktop.Views;
@@ -15,27 +16,42 @@ sealed class Program
     [STAThread]
     public static void Main(string[] args)
     {
-        HostAppBuilder.ViewLocator = new ViewLocator();
-        CreateBuilder(args);
+        Init(args);
 
-        RegisterServices();
-
-        Build();
 
         BuildAvaloniaApp()
         .StartWithClassicDesktopLifetime(args);
     }
 
-    private static void RegisterServices()
+    private static void RegisterServices(IServiceCollection services)
     {
-        RegisterService(x => x.AddTransient<IMainView, MainView>());
-        RegisterService(x => x.AddTransient<IMainWindow, MainWindow>());
+        services.AddTransient<IMainView, MainView>();
+        services.AddTransient<IMainWindow, MainWindow>();
+    }
+
+
+
+    private static void Init(string[] args)
+    {
+        HostAppBuilder.ViewLocator = new ViewLocator();
+        CreateBuilder(args);
+
+        ConfigureServices(RegisterServices);
+        Build();
     }
 
     // Avalonia configuration, don't remove; also used by visual designer.
     public static AppBuilder BuildAvaloniaApp()
-        => AppBuilder.Configure<App>()
-            .UsePlatformDetect()
-            .WithInterFont()
-            .LogToTrace();
+    {
+        
+        if (Design.IsDesignMode)
+        {
+            Init([]);
+        }
+        
+        return AppBuilder.Configure<App>()
+        .UsePlatformDetect()
+        .WithInterFont()
+        .LogToTrace();
+}
 }
