@@ -12,10 +12,7 @@
         <vm:MainViewModel />
     </Design.DataContext>
     
-    <Grid RowDefinitions="*,*">
-        <TextBox Text="{Binding Greeting}"  FontSize="50"
-                HorizontalAlignment="Center"
-                VerticalAlignment="Center" />
-        <UserControl Content="{Binding Login}" Grid.Row="1" />
+    <Grid>
+        <UserControl Content="{Binding Login}"/>
     </Grid>
 </UserControl>

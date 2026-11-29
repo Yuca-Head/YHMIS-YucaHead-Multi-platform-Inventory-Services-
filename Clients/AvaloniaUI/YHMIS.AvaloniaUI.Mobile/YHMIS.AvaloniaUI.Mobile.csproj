@@ -1,0 +1,23 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <OutputType>Library</OutputType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia.Desktop" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="**\YHMIS.AvaloniaUI.Mobile\**\*.axaml">
+      <SubType>Designer</SubType>
+    </AvaloniaResource>
+  </ItemGroup>   
+
+  <ItemGroup>
+    <ProjectReference Include="..\YHMIS.AvaloniaUI\YHMIS.AvaloniaUI.csproj" />
+  </ItemGroup>
+
+</Project>

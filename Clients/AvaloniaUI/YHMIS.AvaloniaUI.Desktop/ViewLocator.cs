@@ -22,16 +22,10 @@ public class ViewLocator : IDataTemplate
 
 
 
-        var name = string.Empty;
-
-
-
-        name = param.GetType().FullName!.Replace("YHMIS.AvaloniaUI", "YHMIS.AvaloniaUI.Desktop")
+        var name = param.GetType().FullName!.Replace("YHMIS.AvaloniaUI", "YHMIS.AvaloniaUI.Desktop")
         .Replace("ViewModel", "View", StringComparison.Ordinal);
         
         var type = Type.GetType(name);
-        
-        System.Console.WriteLine(name);
         
         if (type != null)
         {

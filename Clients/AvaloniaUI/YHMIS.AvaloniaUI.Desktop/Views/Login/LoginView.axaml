@@ -4,7 +4,88 @@
     xmlns:vm="using:YHMIS.AvaloniaUI.ViewModels.Login"
     x:DataType="vm:LoginViewModel">
 
-    <Grid Background="Red">
-        <TextBlock Text="Stuck In PC" FontSize="50" VerticalAlignment="Center" Foreground="White"/>
+    <UserControl.Styles>
+        <Style Selector="TextBox.LoginInput">
+            <Setter Property="Height" Value="54" />
+            <Setter Property="CornerRadius" Value="10" />
+            <Setter Property="BorderBrush" Value="#B9C4CA" />
+            <Setter Property="BorderThickness" Value="1.5" />
+            <Setter Property="Background" Value="White" />
+            <Setter Property="Foreground" Value="#66767F" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Padding" Value="14,0" />
+        </Style>
+
+        <Style Selector="TextBox.LoginInput:sfocus /template/ Border#PART_BorderElement">
+            <Setter Property="BorderBrush" Value="#3FA39C" />
+            <Setter Property="BorderThickness" Value="2" />
+        </Style>
+
+        <Style Selector="Button.PrimaryButton">
+            <Setter Property="Height" Value="54" />
+            <Setter Property="CornerRadius" Value="10" />
+            <Setter Property="Background" Value="#1F6F6B" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+
+        <Style Selector="Button.PrimaryButton:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#3FA39C" />
+        </Style>
+
+        <Style Selector="Button.PrimaryButton:pressed /template/ ContentPresenter">
+            <Setter Property="Background" Value="#1F6F6B" />
+        </Style>
+    </UserControl.Styles>
+
+    <Grid Background="#7D8D24"
+        RowDefinitions="*,Auto,*">
+
+        <StackPanel Grid.Row="1" Margin="22.0">
+
+            <StackPanel Orientation="Horizontal" Spacing="5">
+
+                <Border Width="12" Height="12" CornerRadius="3"
+                Background="#1F6F6B"/>
+                <TextBlock Text="YHMIS" FontSize="18" FontWeight="Bold"
+                Foreground="#263238"/>
+            </StackPanel>
+
+            <TextBlock Text="Frase" FontSize="10" Foreground="#52636D"
+            Margin="0,2,0,0"/>
+                    
+            <StackPanel Margin="0,20,0,0" Spacing="10">
+
+                <StackPanel Spacing="5">
+                    <TextBlock Text="Correo" FontSize="9" Foreground="#52636D"/>
+
+                    <TextBox Classes="LoginInput" Text="{Binding Email}" PlaceholderText="Ingrese su correo"/>
+                </StackPanel>
+                    <StackPanel Spacing="5">
+                        <TextBlock Text="Contraseña" FontSize="9" Foreground="#52636D"/>
+                        
+                        <TextBox Classes="LoginInput" Text="{Binding Password}"
+                        RevealPassword="False" PasswordChar="♪" PlaceholderText="Ingrese su contraseña"/>
+                        <TextBlock x:Name="ResultTextBlock" 
+                        Text="{Binding ResultManager.ResultMessage}" TextWrapping="Wrap"
+                        HorizontalAlignment="Center" FontSize="14"/>
+                    </StackPanel>
+
+                    <Button Classes="PrimaryButton" Command="{Binding LoginCommand}" Content="Entrar" Margin="0,2,0,0"/>
+                        
+                </StackPanel>
+                
+        </StackPanel>
+        
+
     </Grid>
+
+
+
 </UserControl>
