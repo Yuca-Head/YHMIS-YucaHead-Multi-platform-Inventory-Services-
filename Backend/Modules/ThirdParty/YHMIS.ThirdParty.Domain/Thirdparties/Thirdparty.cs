@@ -2,12 +2,13 @@ using YHMIS.Shared.Abstractions;
 
 namespace YHMIS.Thirdparty.Domain.Thirdparties;
 
-public sealed partial record ThirdParty : IEntity<int>
+public sealed class ThirdParty : IEntity<int>
 {
-    private ThirdParty(int id, string name, string? ruc)
+    internal ThirdParty(int id, string name, string? ruc)
     {
         Key = id;
         Name = name;
+        RUC = ruc;
     }
 
     /*
@@ -22,7 +23,7 @@ public sealed partial record ThirdParty : IEntity<int>
     internal const int RucLenth = 14;
 
     public int Key {get; private init;}
-    public string Name {get; private init;}
+    public string Name {get; internal set;}
 
-    public string? RUC {get; private init;}
+    public string? RUC {get; internal set;}
 }

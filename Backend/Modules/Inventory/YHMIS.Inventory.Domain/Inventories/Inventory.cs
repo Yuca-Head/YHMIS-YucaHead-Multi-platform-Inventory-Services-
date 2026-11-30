@@ -2,23 +2,23 @@ using YHMIS.Shared.Abstractions;
 
 namespace YHMIS.Inventory.Domain.Inventories;
 
-public sealed partial record Inventory : IEntity<int>
+public sealed class Inventory : IEntity<int>
 {
-    private Inventory(int productId, decimal stock, decimal minStock, decimal maxStock, decimal cost)
+    internal Inventory(int productId, decimal stock, decimal minStock, decimal maxStock, decimal cost)
     {
         Key = productId;
         Stock = stock;
         MinStock = minStock;
         MaxStock = maxStock;
-        Cost = cost;
+        UnitCost = cost;
     }
     
     /// <summary>
     /// Same as its product.
     /// </summary>
     public int Key {get; private init;} = -1;
-    public decimal Stock {get; private init;}
-    public decimal MinStock {get; private init;}
-    public decimal MaxStock {get; private init;}
-    public decimal Cost {get; private init;}
+    public decimal Stock {get; internal init;}
+    public decimal MinStock {get; internal init;}
+    public decimal MaxStock {get; internal init;}
+    public decimal UnitCost {get; internal init;}
 }

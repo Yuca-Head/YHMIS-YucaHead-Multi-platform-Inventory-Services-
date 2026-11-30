@@ -4,7 +4,7 @@ namespace YHMIS.Thirdparty.Domain.Roles.SupplierRole;
 
 public sealed partial record SupplierRole : IEntity<string>
 {
-    private SupplierRole(ThirdpartyRole role)
+    internal SupplierRole(ThirdpartyRole role)
     {
         Role = role;
         Key = Role.Key;

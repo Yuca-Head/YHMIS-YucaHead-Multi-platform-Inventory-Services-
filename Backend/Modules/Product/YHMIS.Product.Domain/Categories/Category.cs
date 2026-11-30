@@ -3,9 +3,9 @@ using YHMIS.Shared.Results;
 
 namespace YHMIS.Product.Domain.Categories;
 
-public sealed partial record Category : IEntity<int>
+public sealed class Category : IEntity<int>
 {
-    private Category(int id, string name)
+    internal Category(int id, string name)
     {
         Key = id;
         Name = name;
@@ -18,6 +18,6 @@ public sealed partial record Category : IEntity<int>
     public string Name
     {
         get;
-        private init => field = value.Trim();
+        internal set => field = value.Trim();
     } = "";
 }
