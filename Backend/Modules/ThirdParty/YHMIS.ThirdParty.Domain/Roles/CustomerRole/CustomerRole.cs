@@ -2,9 +2,9 @@ using YHMIS.Shared.Abstractions;
 
 namespace YHMIS.Thirdparty.Domain.Roles.CustomerRole;
 
-public sealed partial record CustomerRole : IEntity<string>
+public sealed class CustomerRole : IEntity<string>
 {
-    private CustomerRole(ThirdpartyRole role)
+    internal CustomerRole(ThirdpartyRole role)
     {
         Role = role;
         Key = Role.Key;

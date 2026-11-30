@@ -3,13 +3,13 @@ using YHMIS.Shared.Results;
 
 namespace YHMIS.Thirdparty.Domain.Roles;
 
-public sealed partial record ThirdpartyRole : IEntity<string>
+public sealed class ThirdpartyRole : IEntity<string>
 {
     internal const int MinCodeLenth = 4;
 
     internal const int MaxCodeLenght = 8;
 
-    private ThirdpartyRole(int thirdPartyId, string code)
+    internal ThirdpartyRole(int thirdPartyId, string code)
     {
         Id = thirdPartyId;
         Key = code;
@@ -25,5 +25,5 @@ public sealed partial record ThirdpartyRole : IEntity<string>
     /// </summary>
     public string Key {get; private init => field = value.Trim();}
 
-    public bool IsActive {get; private init;}
+    public bool IsActive {get; internal set;}
 }

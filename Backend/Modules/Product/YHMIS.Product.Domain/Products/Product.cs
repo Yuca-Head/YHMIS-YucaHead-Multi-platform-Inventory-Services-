@@ -5,10 +5,10 @@ using YHMIS.Shared.Abstractions;
 
 namespace YHMIS.Product.Domain.Products;
 
-public partial record class Product : IEntity<int>
+public class Product : IEntity<int>
 {
-    public const int SkuLength = 8;
-    private Product(int id, string name, string sku, UnitOfMeasure unitOfMeasure, Category category,
+    public const int SkuMaxLength = 8;
+    internal Product(int id, string name, string sku, UnitOfMeasure unitOfMeasure, Category category,
     Brand brand, string? description, bool isActive = true)
     {
         Key = id;
@@ -27,12 +27,12 @@ public partial record class Product : IEntity<int>
     /// Can change Creation out of this class for creation purposes.
     /// </summary>
     public DateTimeOffset CreatedAt {get; init;}
-    public UnitOfMeasure UnitOfMeasure {get; private init;}
-    public Category Category {get; private init;}
-    public Brand Brand {get; private init;}
-    public string Name {get; private init => field = value.Trim();} = "";
-    public string SKU {get; private init => field = value.Trim();} = "";
-    public string? Description {get; private init => field = value?.Trim();} = "";
-    public bool IsActive {get; private init;} = true;
+    public UnitOfMeasure UnitOfMeasure {get; internal set;}
+    public Category Category {get; internal set;}
+    public Brand Brand {get; internal set;}
+    public string Name {get; internal set => field = value.Trim();} = "";
+    public string SKU {get; internal set => field = value.Trim();} = "";
+    public string? Description {get; set => field = value?.Trim();} = "";
+    public bool IsActive {get; internal set;} = true;
 
 }

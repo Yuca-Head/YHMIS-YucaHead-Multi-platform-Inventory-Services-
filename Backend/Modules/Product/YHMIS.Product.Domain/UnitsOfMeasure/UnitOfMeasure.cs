@@ -3,9 +3,9 @@ using YHMIS.Shared.Results;
 
 namespace YHMIS.Product.Domain.UnitsOfMeasure;
 
-public sealed partial record UnitOfMeasure : IEntity<int>
+public sealed class UnitOfMeasure : IEntity<int>
 {
-    private UnitOfMeasure(int id, string name)
+    internal UnitOfMeasure(int id, string name)
     {
         Key = id;
         Name = name;
@@ -18,6 +18,6 @@ public sealed partial record UnitOfMeasure : IEntity<int>
     public string Name
     {
         get;
-        private init => field = value.Trim();
+        internal set => field = value.Trim();
     } = "";
 }
