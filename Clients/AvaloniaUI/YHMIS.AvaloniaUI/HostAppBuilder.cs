@@ -60,8 +60,12 @@ public static class HostAppBuilder
             Operation( () =>
             {
                 services.AddHttpClient<YhmisApiClient>(client =>
-                {
-                    client.BaseAddress = new Uri("https://localhost:7125/");
+                {   
+                    //Address for testing
+                    //https://localhost:7125/ 
+                    //Real address
+                    //https://yhmis-hugcewbka5h0frau.mexicocentral-01.azurewebsites.net/
+                    client.BaseAddress = new Uri("https://localhost:7125/"); //Se eliminó temporalmente el serivdor de azure
                     client.Timeout = TimeSpan.FromSeconds(30);
                 }); 
                 
