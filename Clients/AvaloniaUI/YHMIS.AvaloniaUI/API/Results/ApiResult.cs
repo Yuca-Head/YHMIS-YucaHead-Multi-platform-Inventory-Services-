@@ -25,12 +25,17 @@ public abstract record ApiResult<T>
     /// <param name="Message"></param>
     public sealed record Failure(string Message) : ApiResult<T>;
 
+    /// <summary>
+    /// When item haven't been found.
+    /// </summary>
+    public sealed record NotFound() : ApiResult<T>;
+
     
     public bool WasHandled{get; set;}
 
 
     public void Switch(Action<Success> successAction, Action<Unauthorized> unauthorizedAction, Action<BadRequest> badRequestAction,
-    Action<ServerError> serverErrorAction, Action<Failure> failureAction, Action? defaultAction = null)
+    Action<ServerError> serverErrorAction, Action<Failure> failureAction, Action<NotFound> notFoundAction,Action? defaultAction = null)
     {
         switch (this)
         {
@@ -48,6 +53,9 @@ public abstract record ApiResult<T>
             break;
             case Failure failure:
                 failureAction(failure);
+            break;
+            case NotFound notFound:
+                notFoundAction(notFound);
             break;
             default:
                 defaultAction?.Invoke();

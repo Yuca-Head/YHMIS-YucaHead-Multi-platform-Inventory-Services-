@@ -3,6 +3,7 @@ using System.Security.Claims;
 using System.Text;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
+using YHMIS.Identity.Application.Authentication.Dtos;
 
 
 namespace YHMIS.API.Features.Authentication;
@@ -11,9 +12,7 @@ public sealed class JwtTokenService(IOptions<JwtOptions> options)
     private readonly JwtOptions _options = options.Value;
 
     public GeneratedToken Generate(
-        string userId,
-        string email,
-        IEnumerable<string>? roles = null)
+        UserDto user)
     {
         var now = DateTime.UtcNow;
         var expires = now.AddMinutes(_options.ExpirationMinutes);
@@ -21,15 +20,15 @@ public sealed class JwtTokenService(IOptions<JwtOptions> options)
         //Info que representa al usuario.
         var claims = new List<Claim>
         {
-            new(JwtRegisteredClaimNames.Sub, userId),
-            new(JwtRegisteredClaimNames.Email, email),
+            new(JwtRegisteredClaimNames.Sub, user.UserId.ToString()),
+            new(JwtRegisteredClaimNames.Email, user.Email),
             //Identificador del token.
             new(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())
         };
 
-        if (roles is not null)
+        if (user.Roles is not null)
         {
-            claims.AddRange(roles.Select(
+            claims.AddRange(user.Roles.Select(
                 role => new Claim("role", role)));
         }
 
@@ -54,6 +53,7 @@ public sealed class JwtTokenService(IOptions<JwtOptions> options)
 
         return new GeneratedToken(
             tokenString,
-            new DateTimeOffset(expires));
+            new DateTimeOffset(expires),
+            user);
     }
 }

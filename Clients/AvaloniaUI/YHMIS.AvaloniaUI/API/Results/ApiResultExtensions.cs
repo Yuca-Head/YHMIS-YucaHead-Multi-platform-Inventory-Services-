@@ -54,6 +54,19 @@ public static class ApiResultExtensions
         return result;
     }
 
+    public static ApiResult<T> WhenNotFound<T>(
+    this ApiResult<T> result,
+    Action callback)
+    {
+        if(result is ApiResult<T>.NotFound notFound)
+        {
+            result.WasHandled = true;
+            callback();
+        }
+
+        return result;
+    }
+
     public static ApiResult<T> WhenFailure<T>(
         this ApiResult<T> result,
         Action<string> callback)
@@ -65,6 +78,7 @@ public static class ApiResultExtensions
         }
         return result;
     }
+    
 
 
     //LikeDefault case.

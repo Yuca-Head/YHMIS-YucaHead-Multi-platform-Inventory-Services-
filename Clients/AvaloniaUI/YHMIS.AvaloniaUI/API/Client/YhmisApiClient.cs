@@ -40,6 +40,9 @@ public sealed class YhmisApiClient(HttpClient client)
                 HttpStatusCode.BadRequest =>
                     new ApiResult<TResponse>.BadRequest(
                         await response.Content.ReadAsStringAsync(cancellationToken)),
+                
+                HttpStatusCode.NotFound =>
+                    new ApiResult<TResponse>.NotFound(),
 
                 _ when (int)response.StatusCode >= 500 =>
                     new ApiResult<TResponse>.ServerError(),
