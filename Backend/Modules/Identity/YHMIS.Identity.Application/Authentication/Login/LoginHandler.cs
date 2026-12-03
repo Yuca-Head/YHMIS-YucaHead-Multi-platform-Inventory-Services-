@@ -19,17 +19,11 @@ public sealed class LoginHandler(UserManager<User> userManager)
     Handle(AuthCommand request,
     CancellationToken cancellationToken)
     {
-        User? user = null;
-        try
-        {
-            user = await userManager.FindByEmailAsync(
-                request.Email);
-        
-        }catch(SqlTypeException e)
-        {
-            return new Shared.Results.Error("????", e.Message, e);
-        }
+        User? user;
 
+        user = await userManager.FindByEmailAsync(
+            request.Email);
+    
         if (user is null)
             return new NotFound();
         

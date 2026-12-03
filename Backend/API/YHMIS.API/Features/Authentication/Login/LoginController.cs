@@ -22,7 +22,7 @@ JwtTokenService jwtTokenService) : ControllerBase
         var result = await loginHandler.Handle(new(request.Email, request.Password), cancellationToken);
         
         return result.Match<IActionResult>(
-            user => Ok(jwtTokenService.Generate(user.Value.UserId.ToString(), user.Value.Email, user.Value.Roles)),
+            user => Ok(jwtTokenService.Generate(user.Value)),
             unauthorized => Unauthorized(unauthorized),
             wrongPassword => BadRequest(wrongPassword.Message),
             notFound => NotFound(notFound),
