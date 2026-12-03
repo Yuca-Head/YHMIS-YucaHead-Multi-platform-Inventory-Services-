@@ -1,8 +1,6 @@
 <Solution>
 
-    <!--Tests-->
-    <Project Path="Tests/UnitTests/UnitTests.csproj" />
-
+    
     <!--Backend-->
     <Folder Name="/Backend/" />
     <Folder Name="/Backend/API/">
@@ -54,6 +52,10 @@
         <Project Path="Clients/AvaloniaUI/YHMIS.AvaloniaUI/YHMIS.AvaloniaUI.csproj" />
         
     </Folder>
+
+    <!--Tests-->
+    <Folder Name="/Tests/" />
+    <Folder Name="/Tests/IntegrationTests/" />
 
 
 </Solution>

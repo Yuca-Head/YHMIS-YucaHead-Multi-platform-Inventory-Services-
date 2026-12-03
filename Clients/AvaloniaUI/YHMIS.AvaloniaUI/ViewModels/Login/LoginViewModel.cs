@@ -45,7 +45,8 @@ public partial class LoginViewModel(ILoginApi api) : ViewModelBase, IResultProvi
         response.WhenSuccess(x => ResultManager.Success("Inicio de sesión exitoso"))
         .WhenBadRequest(ResultManager.MarkError)
         .WhenFailure(ResultManager.MarkError)
-        .WhenUnauthorized(() => ResultManager.MarkError("Contraseña incorrecta"))
+        .WhenNotFound(() => ResultManager.MarkError("Usuario no existe"))
+        .WhenUnauthorized(() => ResultManager.MarkError("Usuario no permitido"))
         .WhenNotSuccess(x => ResultManager.MarkUnexpected(x.ToString()));
 
         System.Console.WriteLine(response);

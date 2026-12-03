@@ -20,9 +20,12 @@ JwtTokenService jwtTokenService) : ControllerBase
         CancellationToken cancellationToken)
     {
         var result = await loginHandler.Handle(new(request.Email, request.Password), cancellationToken);
+        
         return result.Match<IActionResult>(
             user => Ok(jwtTokenService.Generate(user.Value.UserId.ToString(), user.Value.Email, user.Value.Roles)),
             unauthorized => Unauthorized(unauthorized),
+            wrongPassword => BadRequest(wrongPassword.Message),
+            notFound => NotFound(notFound),
             error => BadRequest(error)
         );
     }
