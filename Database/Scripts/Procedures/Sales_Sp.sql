@@ -4,7 +4,7 @@ CREATE OR REPLACE PROCEDURE "Sales"."Sp_RegisterSale"
     "p_ThirdPartyId" INT,
     "p_StatusId"     INT,
     "p_Code"         VARCHAR(25),
-    "p_SaleCart"     "Sales"."SaleDetailCart"[]
+    "p_SaleCart"     "Transactions"."type_TransactionDetails"[]
 )
 LANGUAGE plpgsql
 AS $$
@@ -56,10 +56,15 @@ BEGIN
     END IF;
 
     INSERT INTO "Sales"."SaleDetails"("SaleId", "ProductId", "Quantity", "UnitPrice")
-    SELECT v_SaleId, SC."ProductId", SC."Quantity", SC."UnitPrice"
+    SELECT v_SaleId, SC."ProductId", -SC."Quantity", SC."UnitPrice"
     FROM UNNEST("p_SaleCart") SC;
 
-	CALL "Inventory"."Sp_RegisterMovement"(v_SaleId,"p_SaleCart");
+	CALL "Inventory"."Sp_RegisterOutMovement"
+    (
+        v_SaleId,
+        CURRENT_TIMESTAMP,
+        "p_SaleCart"
+    );
 	
 END
 $$;

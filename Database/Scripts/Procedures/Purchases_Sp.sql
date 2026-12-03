@@ -11,7 +11,7 @@ CREATE OR REPLACE PROCEDURE "Purchases"."Sp_RegisterPurchase"
 	"p_Code" VARCHAR(25),
 	"p_SupplierId" INT,
 	"p_StatusId" INT,
-	"p_PurchaseCart" "Purchases"."PurchaseDetailCart"[]
+	"p_PurchaseCart" "Transactions"."type_TransactionDetails"[]
 )
 LANGUAGE PLPGSQL
 AS $$
@@ -68,7 +68,12 @@ BEGIN
 	FROM UNNEST("p_PurchaseCart") PC;
 
 	--entiendo que el transactionid es el id de la transaccion segun lo que entiendo
-	CALL "Inventory"."Sp_RegisterMovement"(v_PurchaseId,"p_PurchaseCart");
+	CALL "Inventory"."Sp_RegisterInMovement"
+	(
+		v_PurchaseId,
+		CURRENT_TIMESTAMP,
+		"p_PurchaseCart"
+	);
 	
 END;
 $$

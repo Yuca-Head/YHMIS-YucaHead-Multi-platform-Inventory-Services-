@@ -1,6 +1,6 @@
 --THIRDPARTIES FUNCTIONS 
 
-CREATE OR REPLACE FUNCTION "Thirdparties"."Fn_ExistingThirdPartyAsCustomer"
+CREATE OR REPLACE FUNCTION "Thirdparties"."Fn_ExistingThirdPartyIsCustomer"
 (
 	"ThirdPartyId" INT
 )
@@ -23,7 +23,7 @@ BEGIN
 END
 $$
 
-CREATE OR REPLACE FUNCTION "Thirdparties"."Fn_ExistingThirdPartyAsSupplier"
+CREATE OR REPLACE FUNCTION "Thirdparties"."Fn_ExistingThirdPartyIsSupplier"
 (
 	"ThirdPartyId" INT
 )
@@ -34,8 +34,8 @@ BEGIN
 	IF NOT EXISTS
 	(
 		SELECT 1 FROM "Thirdparties"."ThirdParties" AS tp
-		INNER JOIN "Thirdparties"."SupplierRoles" AS cr
-		ON tp."Id" = cr."ThirdPartyRoleId"
+		INNER JOIN "Thirdparties"."SupplierRoles" AS sr
+		ON tp."Id" = sr."ThirdPartyRoleId"
 		WHERE tp."Id" = "ThirdPartyId"
 	)
 	THEN
