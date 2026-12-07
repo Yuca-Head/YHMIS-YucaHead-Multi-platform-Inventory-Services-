@@ -2,9 +2,9 @@ using YHMIS.Shared.Abstractions;
 
 namespace YHMIS.Thirdparty.Domain.Thirdparties;
 
-public sealed class ThirdParty : IEntity<int>
+public sealed class Thirdparty : IEntity<int>
 {
-    internal ThirdParty(int id, string name, string? ruc)
+    internal Thirdparty(int id, string name, string? ruc)
     {
         Key = id;
         Name = name;

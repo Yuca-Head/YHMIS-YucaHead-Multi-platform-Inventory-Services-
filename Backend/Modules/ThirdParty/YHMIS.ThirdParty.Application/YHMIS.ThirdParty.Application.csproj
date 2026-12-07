@@ -1,5 +1,15 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
+  <ItemGroup>
+    <ProjectReference Include="..\..\YHMIS.Shared\YHMIS.Shared.csproj" />
+    <ProjectReference Include="..\YHMIS.Thirdparty.Domain\YHMIS.Thirdparty.Domain.csproj" PrivateAssets="All"/>
+    <ProjectReference Include="..\YHMIS.Thirdparty.Infrastructure\YHMIS.Thirdparty.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="OneOf"/>
+  </ItemGroup>
+
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>

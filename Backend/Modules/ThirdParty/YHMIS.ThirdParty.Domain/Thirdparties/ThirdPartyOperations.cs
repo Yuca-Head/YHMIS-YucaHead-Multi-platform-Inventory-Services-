@@ -3,29 +3,29 @@ using YHMIS.Shared.Results;
 
 namespace YHMIS.Thirdparty.Domain.Thirdparties;
 
-public static class ThirdPartyOperations
+public static class ThirdpartyOperations
 {
-    public static Result<ThirdParty> Create(int id, string name, string? ruc = null)
+    public static Result<Thirdparty> Create(int id, string name, string? ruc = null)
     {
         var rucRule = RucRule(ruc);
 
         if(rucRule.HasValue)
-            return Result<ThirdParty>.Failure(rucRule.Value);
+            return Result<Thirdparty>.Failure(rucRule.Value);
 
-        var nameRule = Error.FromNameRule(name, nameof(ThirdParty));
+        var nameRule = Error.FromNameRule(name, nameof(Thirdparty));
 
-        return nameRule.HasValue ? Result<ThirdParty>.Failure(nameRule.Value)
-        : Result<ThirdParty>.Success(new ThirdParty(id, name, ruc));
+        return nameRule.HasValue ? Result<Thirdparty>.Failure(nameRule.Value)
+        : Result<Thirdparty>.Success(new Thirdparty(id, name, ruc));
     }
     
-    public static Result<ThirdParty> ChangeName(
-        this ThirdParty thirdParty, string newName)
+    public static Result<Thirdparty> ChangeName(
+        this Thirdparty thirdParty, string newName)
     {
-        var nameRule = Error.FromNameRule(newName, nameof(ThirdParty));
+        var nameRule = Error.FromNameRule(newName, nameof(Thirdparty));
 
         thirdParty.Name = newName;
 
-        return nameRule.HasValue ? Result<ThirdParty>.Failure(nameRule.Value) : Result<ThirdParty>.Success(
+        return nameRule.HasValue ? Result<Thirdparty>.Failure(nameRule.Value) : Result<Thirdparty>.Success(
         thirdParty);
     }
 
@@ -34,8 +34,8 @@ public static class ThirdPartyOperations
         if(ruc is null)
             return null;
 
-        if(ruc.Length != ThirdParty.RucLenth)
-            return new Error("SupplierRole.Invalid.RUC.Lenth", $"RUC lenght must be {ThirdParty.RucLenth}");
+        if(ruc.Length != Thirdparty.RucLenth)
+            return new Error("SupplierRole.Invalid.RUC.Lenth", $"RUC lenght must be {Thirdparty.RucLenth}");
         
         if(!char.IsLetter(ruc.First()))
             return new Error("SupplierRole.Invalid.RUC", "RUC first character must be a letter");

@@ -1,0 +1,1 @@
+namespace YHMIS.Thirdparty.Application.ThirdpartyRoles.Dtos;

@@ -5,7 +5,7 @@ public record class Result<T>
     internal Result()
     {
     }
-    
+
     public T? Value {get; init;} = default;
     public Error? Error {get; init;} = default;
     public bool HasError => !IsSuccess;
