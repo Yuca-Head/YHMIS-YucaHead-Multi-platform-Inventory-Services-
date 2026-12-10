@@ -4,15 +4,8 @@ import (
 	"encoding/json"
 	"net/http"
 	"testing"
-	"time"
 	"yucahead/HttpTests/helpers"
 )
-
-type LoginResponse struct {
-	AccessToken string          `json:"accessToken"`
-	ExpiresAt   time.Time       `json:"expiresAt"`
-	User        json.RawMessage `json:"user"`
-}
 
 // Expected Response: Ok
 func TestLogin_Ok(t *testing.T) {
@@ -34,7 +27,7 @@ func TestLogin_Ok(t *testing.T) {
 		)
 	}
 
-	var loginResponse LoginResponse
+	var loginResponse helpers.LoginResponse
 
 	if err := json.NewDecoder(res.Body).Decode(&loginResponse); err != nil {
 		t.Fatalf("Invalid response JSON: %v", err)

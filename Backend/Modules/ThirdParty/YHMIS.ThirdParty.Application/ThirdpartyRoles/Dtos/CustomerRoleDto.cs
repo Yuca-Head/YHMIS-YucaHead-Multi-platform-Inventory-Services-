@@ -1,3 +1,3 @@
 namespace YHMIS.Thirdparty.Application.ThirdpartyRoles.Dtos;
 
-public sealed record CustomerRoleDto(RoleDto Role);
+public sealed record CustomerRoleDto(int RoleId);

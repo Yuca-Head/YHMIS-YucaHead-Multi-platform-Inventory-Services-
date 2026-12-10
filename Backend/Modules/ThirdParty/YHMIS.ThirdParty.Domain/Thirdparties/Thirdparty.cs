@@ -4,6 +4,7 @@ namespace YHMIS.Thirdparty.Domain.Thirdparties;
 
 public sealed class Thirdparty : IEntity<int>
 {
+    private Thirdparty(){}
     internal Thirdparty(int id, string name, string? ruc)
     {
         Key = id;

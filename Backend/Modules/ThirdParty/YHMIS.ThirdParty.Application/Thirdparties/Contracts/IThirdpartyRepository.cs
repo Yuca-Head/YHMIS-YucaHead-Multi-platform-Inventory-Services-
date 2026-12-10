@@ -6,5 +6,11 @@ namespace YHMIS.Thirdparty.Application.Thirdparties.Contracts;
 
 public interface IThirdpartyRepository
 {
-    Task<Result<Domain.Thirdparties.Thirdparty>> Create(string name, string? ruc);
+    /// <summary>
+    /// Creates a new third-party.
+    /// </summary>
+    /// <returns>New thirdparty created.</returns>
+    Task<Domain.Thirdparties.Thirdparty> AddAsync(Domain.Thirdparties.Thirdparty thirdparty);
+
+    Task<bool> Exists(int id);
 }

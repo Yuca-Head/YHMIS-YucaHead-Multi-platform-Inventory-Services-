@@ -9,6 +9,6 @@ namespace YHMIS.Thirdparty.Application.ThirdpartyRoles.Contracts;
 
 public interface IThirdpartyRoleRepository
 {
-    Task<Result<Empty>?> AssingAsACustomer(int ThirdpartyId);
-    Task<Result<Empty>?> AssignAsASupplier(int ThirdpartyId);
+    Task<Error?> AssingAsACustomer(int thirdPartyId, string? code);
+    Task<Error?> AssignAsASupplier(int thirdPartyId, string? code);
 }

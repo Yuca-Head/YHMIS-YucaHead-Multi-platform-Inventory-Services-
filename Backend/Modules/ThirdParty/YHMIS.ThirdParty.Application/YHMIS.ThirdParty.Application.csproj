@@ -2,12 +2,12 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\YHMIS.Shared\YHMIS.Shared.csproj" />
-    <ProjectReference Include="..\YHMIS.Thirdparty.Domain\YHMIS.Thirdparty.Domain.csproj" PrivateAssets="All"/>
-    <ProjectReference Include="..\YHMIS.Thirdparty.Infrastructure\YHMIS.Thirdparty.Infrastructure.csproj" />
+    <ProjectReference Include="..\YHMIS.Thirdparty.Domain\YHMIS.Thirdparty.Domain.csproj" PrivateAssets="All" />
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="OneOf"/>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+    <PackageReference Include="OneOf" />
   </ItemGroup>
 
   <PropertyGroup>

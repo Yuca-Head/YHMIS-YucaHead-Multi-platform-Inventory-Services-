@@ -9,6 +9,9 @@ using YHMIS.Identity.Infrastructure.Persistence;
 using Scalar.AspNetCore;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.OpenApi;
+using YHMIS.Identity.Infrastructure;
+using YHMIS.Thirdparty.Application;
+using YHMIS.Thirdparty.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -25,6 +28,13 @@ builder.Services.AddControllers();
     builder.Services
         .AddIdentityApplication()
         .AddIdentityInfrastructure(builder.Configuration);
+    
+    //Thirdparty
+    builder.Services
+        .AddThirdpartyApplication()
+        .AddThirdpartyInfrastructure(builder.Configuration);
+
+        
 
 
 // JWT

@@ -21,6 +21,8 @@
   <ItemGroup>
     <ProjectReference Include="..\..\Modules\Identity\YHMIS.Identity.Application\YHMIS.Identity.Application.csproj" />
     <ProjectReference Include="..\..\Modules\Identity\YHMIS.Identity.Infrastructure\YHMIS.Identity.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\Modules\Thirdparty\YHMIS.Thirdparty.Application\YHMIS.Thirdparty.Application.csproj" />
+    <ProjectReference Include="..\..\Modules\Thirdparty\YHMIS.Thirdparty.Infrastructure\YHMIS.Thirdparty.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>

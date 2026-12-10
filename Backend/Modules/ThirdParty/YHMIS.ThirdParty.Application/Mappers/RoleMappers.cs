@@ -8,11 +8,11 @@ namespace YHMIS.Thirdparty.Application.Mappers;
 public static class RoleMappers
 {
     public static RoleDto ToDto(this ThirdpartyRole entity)
-    => new(entity.Id, entity.Key, entity.IsActive);
+    => new(entity.Key, entity.Code, entity.IsActive);
 
     public static CustomerRoleDto ToDto(this CustomerRole entity)
-    => new(entity.Role.ToDto());
+    => new(entity.Key);
 
     public static SupplierRoleDto ToDto(this SupplierRole entity)
-    => new(entity.Role.ToDto());
+    => new(entity.Key);
 }
