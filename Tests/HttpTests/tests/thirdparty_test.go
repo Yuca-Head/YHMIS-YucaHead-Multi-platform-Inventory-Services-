@@ -91,6 +91,7 @@ func TestCreate_Ok(t *testing.T) {
 	}
 }
 
+/*
 func TestCreate_Error(t *testing.T) {
 	config := helpers.LoadConfig(t)
 	token := helpers.GetAccessToken(t, config)
@@ -98,3 +99,4 @@ func TestCreate_Error(t *testing.T) {
 	request := ThirdpartyRequest{}
 
 }
+*/

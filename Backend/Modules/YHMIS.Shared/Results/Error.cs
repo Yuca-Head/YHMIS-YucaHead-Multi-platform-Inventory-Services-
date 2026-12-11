@@ -38,7 +38,7 @@ public readonly record struct Error(string Code, string Message, Exception? Exce
         return null;
     } 
 
-    public static Error? FromCodeRule(string code, int minLenght, int maxLenght, string className, string propertyName)
+    public static Error? FromCodeRule(string code, int minLenght, int maxLenght, string className, string propertyName = "Code")
     {
         if(string.IsNullOrWhiteSpace(code))
             return new(Code : className+$".Invalid.{propertyName}", Message : $"{propertyName} cannot be empty");
