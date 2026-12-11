@@ -9,9 +9,9 @@ using YHMIS.Identity.Infrastructure.Persistence;
 using Scalar.AspNetCore;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.OpenApi;
-using YHMIS.Identity.Infrastructure;
-using YHMIS.Thirdparty.Application;
-using YHMIS.Thirdparty.Infrastructure;
+using Shared.Infrastructure.PostgreSQL.Persistence;
+using YHMIS.Shared.Abstractions;
+using Shared.Infrastructure.PostgreSQL.UnitsOfWork;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -21,6 +21,10 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Controllers
 builder.Services.AddControllers();
+
+//Shared repository
+builder.Services.AddDbContext<YhmisDbContext>();
+builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 
 // Modules
 
