@@ -21,6 +21,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\Modules\Identity\YHMIS.Identity.Application\YHMIS.Identity.Application.csproj" />
     <ProjectReference Include="..\..\Modules\Identity\YHMIS.Identity.Infrastructure\YHMIS.Identity.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\..\Infrastructure\Shared.Infrastructure.PostgreSQL\Shared.Infrastructure.PostgreSQL.csproj" />
   </ItemGroup>
 
 </Project>
