@@ -2,6 +2,9 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\Backend\Modules\YHMIS.Shared\YHMIS.Shared.csproj" />
+    <ProjectReference Include="..\..\Backend\Modules\Inventory\YHMIS.Inventory.Domain\YHMIS.Inventory.Domain.csproj" />
+    <ProjectReference Include="..\..\Backend\Modules\Thirdparty\YHMIS.Thirdparty.Domain\YHMIS.Thirdparty.Domain.csproj" />
+    <ProjectReference Include="..\..\Backend\Modules\Product\YHMIS.Product.Domain\YHMIS.Product.Domain.csproj" />
   </ItemGroup>
 
   <ItemGroup>

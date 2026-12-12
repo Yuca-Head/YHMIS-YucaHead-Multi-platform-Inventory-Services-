@@ -4,6 +4,8 @@ public record class Result<T>
 {
     internal Result()
     {
+        if(IsSuccess && Value is null)
+            throw new ArgumentException("Value cannot be null when result is a success. Try using 'Error?' returning null when an operation result is a success with no value");
     }
 
     public T? Value {get; init;} = default;

@@ -20,7 +20,7 @@ public sealed class ThirdpartyRole : IEntity<int>
     /// <summary>
     /// Third-Party code.
     /// </summary>
-    public string Code {get; private init;}
+    public string? Code {get; private init;}
 
     /// <summary>
     /// Third-party id.

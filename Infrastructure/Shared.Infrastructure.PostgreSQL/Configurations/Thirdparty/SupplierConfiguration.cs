@@ -2,15 +2,13 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using YHMIS.Thirdparty.Domain.Roles.CustomerRole;
 using YHMIS.Thirdparty.Domain.Roles.SupplierRole;
-
-namespace YHMIS.Thirdparty.Infrastructure.Configurations;
-
+namespace Shared.Infrastructure.PostgreSQL.Configurations.Thirdparty;
 public sealed class SupplierConfiguration :
 IEntityTypeConfiguration<SupplierRole>
 {
     public void Configure(EntityTypeBuilder<SupplierRole> builder)
     {
-        builder.ToTable("SupplierRoles");
+        builder.ToTable("SupplierRoles", "Thirdparties");
         builder.HasKey(x => x.Key);
         builder.Property(x => x.Key).
         HasColumnName("ThirdPartyRoleId");

@@ -12,7 +12,7 @@ public static class ThirdpartyOperations
         if(rucRule.HasValue)
             return Result<Thirdparty>.Failure(rucRule.Value);
 
-        var nameRule = Error.FromCodeRule(name, 3, nameof(Thirdparty));
+        var nameRule = Error.FromCodeRule(name, 3, 250, nameof(Thirdparty), nameof(Thirdparty.Name));
 
         return nameRule.HasValue ? Result<Thirdparty>.Failure(nameRule.Value)
         : Result<Thirdparty>.Success(new Thirdparty(id, name, ruc));
