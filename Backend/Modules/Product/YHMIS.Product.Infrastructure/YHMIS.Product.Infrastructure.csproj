@@ -1,5 +1,10 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
+  <ItemGroup>
+    <ProjectReference Include="..\YHMIS.Product.Application\YHMIS.Product.Application.csproj" />
+    <ProjectReference Include="..\YHMIS.Product.Domain\YHMIS.Product.Domain.csproj" PrivateAssets="All" />
+  </ItemGroup> 
+
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
