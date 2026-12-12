@@ -1,3 +1,4 @@
+using System.Data.SqlTypes;
 using Microsoft.AspNetCore.Identity;
 using OneOf;
 using OneOf.Types;
@@ -12,22 +13,28 @@ public sealed class LoginHandler(UserManager<User> userManager)
 {
     public async Task<OneOf<Success<UserDto>, 
     Unauthorized, 
+    WrongPassword,
+    NotFound,
     Shared.Results.Error>> 
     Handle(AuthCommand request,
     CancellationToken cancellationToken)
     {
-        var user = await userManager.FindByEmailAsync(
-            request.Email);
-            
+        User? user;
 
-        if (user is null || !user.IsActive)
+        user = await userManager.FindByEmailAsync(
+            request.Email);
+    
+        if (user is null)
+            return new NotFound();
+        
+        if(!user.IsActive)
             return new Unauthorized();
 
         var valid = await userManager.CheckPasswordAsync(user,
         request.Password);  
 
         if (!valid)
-            return new Unauthorized();
+            return new WrongPassword();
 
         var roles = await userManager.GetRolesAsync(user);
 

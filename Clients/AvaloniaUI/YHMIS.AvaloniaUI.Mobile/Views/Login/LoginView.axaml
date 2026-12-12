@@ -66,14 +66,16 @@
                 <StackPanel Spacing="5">
                     <TextBlock Text="Correo" FontSize="9" Foreground="#52636D"/>
 
-                    <TextBox Classes="LoginInput" PlaceholderText="Ingrese su correo"/>
+                    <TextBox Text="{Binding Email}" Classes="LoginInput" PlaceholderText="Ingrese su correo"/>
                 </StackPanel>
                     <StackPanel Spacing="5">
                         <TextBlock Text="Contraseña" FontSize="9" Foreground="#52636D"/>
                                     
-                        <TextBox Classes="LoginInput" PlaceholderText="Ingrese su contraseña"/>
+                        <TextBox Text="{Binding Password}" Classes="LoginInput" PasswordChar="♥" PlaceholderText="Ingrese su contraseña"/>
                         </StackPanel>
-                            <Button Classes="PrimaryButton" Content="Entrar" Margin="0,2,0,0"/>
+                        
+                        <TextBlock Text="{Binding ResultManager.ResultMessage}" x:Name="ResultTextBlock" HorizontalAlignment="Center"/>
+                        <Button Command="{Binding LoginCommand}" Classes="PrimaryButton" Content="Entrar" Margin="0,2,0,0"/>
                         
                 </StackPanel>
                 
