@@ -74,9 +74,12 @@ func TestLogin_Unauthorized(t *testing.T) {
 
 	res := helpers.CreateLoginPost(t, config.BaseURL, config.TestEmailDeactivated, config.TestPassword)
 
+	defer res.Body.Close()
+
 	if res.StatusCode != 401 {
 		t.Errorf("Status code expected: 401 UNAUTHORIZED gotten: %v", res.Status)
 	}
+
 }
 
 /*

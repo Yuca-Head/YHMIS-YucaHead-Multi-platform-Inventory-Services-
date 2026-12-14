@@ -3,6 +3,8 @@ INNER JOIN "Thirdparties"."ThirdPartyRoles" tpr ON sr."ThirdPartyRoleId" = tpr."
 
 SELECT * FROM "Thirdparties"."Thirdparties"
 
+SELECT * FROM "Thirdparties"."ThirdPartyRoles"
+
 SELECT * FROM "Thirdparties"."CustomerRoles"
 
 SELECT * FROM "Thirdparties"."SupplierRoles"

@@ -1,6 +1,7 @@
 
 using YHMIS.Shared.Results;
 using YHMIS.Thirdparty.Application.Thirdparties.Dtos;
+using YHMIS.Thirdparty.Domain.Roles;
 using YHMIS.Thirdparty.Domain.Thirdparties;
 using ThirdpartyE = YHMIS.Thirdparty.Domain.Thirdparties;
 

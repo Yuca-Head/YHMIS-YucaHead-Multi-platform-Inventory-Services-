@@ -2,6 +2,7 @@ using System.Runtime.ExceptionServices;
 using OneOf;
 using OneOf.Types;
 using YHMIS.Shared.Abstractions;
+using YHMIS.Shared.Application.Abstractions;
 using YHMIS.Thirdparty.Application.Mappers;
 using YHMIS.Thirdparty.Application.Thirdparties.Contracts;
 using YHMIS.Thirdparty.Application.Thirdparties.Dtos;
@@ -33,35 +34,31 @@ public sealed class CreateHandler(IThirdpartyRepository repository, IThirdpartyR
 
         if(roleResult.HasError)
             return roleResult.Error.Value;
-        
         await SaveChangesAsync();
 
         var role = roleResult.Value;
         await roleRepository.AssignRole(role);
-        
-        if(command.IsCustomer)
+
+        await SaveChangesAsync();
+        if (command.IsCustomer)
         {
             var r = CustomerRoleOperations.Create(role);
             
             if(r.HasError)
                 return r.Error.Value;
-            
             await roleRepository.AssignAsACustomer(r.Value);
         }
-        if(command.IsSupplier)
+        if (command.IsSupplier)
         {
             var r = SupplierRoleOperations.Create(role);
             
             if(r.HasError)
                 return r.Error.Value;
-            
             await roleRepository.AssignAsASupplier(r.Value);
         }
 
         await SaveChangesAsync();
         var tp = await repository.GetLastAsync();
         return new Success<ThirdpartyDto>(tp.ToDto());
-
-        
     }
 }

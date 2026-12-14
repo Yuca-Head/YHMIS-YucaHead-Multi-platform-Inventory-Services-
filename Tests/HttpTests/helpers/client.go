@@ -3,6 +3,7 @@ package helpers
 import (
 	"bytes"
 	"encoding/json"
+	"io"
 	"net/http"
 	"strings"
 	"testing"
@@ -85,4 +86,14 @@ func GetAccessToken(
 	}
 
 	return loginResponse.AccessToken
+}
+
+func ReadPlainTextResponse(res http.Response, t *testing.T) {
+
+	body, err := io.ReadAll(res.Body)
+	if err != nil {
+		t.Fatalf("Cannot read response body: %v", err)
+	}
+
+	t.Log(string(body))
 }

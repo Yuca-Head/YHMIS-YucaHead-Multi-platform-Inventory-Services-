@@ -10,62 +10,51 @@ using Error = YHMIS.Shared.Results.Error;
 using YHMIS.Shared.Abstractions;
 using YHMIS.Thirdparty.Domain.Roles.SupplierRole;
 using YHMIS.Thirdparty.Domain.Roles;
+using YHMIS.Shared.Application.Abstractions;
+using YHMIS.Shared.Application.Results;
 
 namespace YHMIS.Thirdparty.Application.ThirdpartyRoles.UseCases.AssignRole;
 
 public sealed class AssignRoleHandler
-(IThirdpartyRoleRepository repository, IThirdpartyRepository thirdpartyRepository, IUnitOfWork unitOfWork)
+(IThirdpartyRoleRepository repository, IUnitOfWork unitOfWork)
 : Handler(unitOfWork)
 {
-    public async Task<OneOf<Success, NotFound, Error>> HandleForCustomer(AssignRoleCommand command)
+    public async Task<OneOf<Success, NotFound, AlreadyExists, Error>> HandleForCustomer(AssignRoleCommand command)
     {
+
         var result = CreateRolFromCommand(command, CustomerRoleOperations.Create);
 
         if(result.HasError)
-            return result.Error.Value;
-
-        return await Handle(result.Value, repository.AssignAsACustomer);
+            return result.Error!.Value;
+        return await Handle(result.Value, repository.AssignAsACustomer, repository.HasCustomerRole);
     }
-    public async Task<OneOf<Success, NotFound, Error>> HandleForSupplier(AssignRoleCommand command)
+    public async Task<OneOf<Success, NotFound, AlreadyExists, Error>> HandleForSupplier(AssignRoleCommand command)
     {
         var result = CreateRolFromCommand(command, SupplierRoleOperations.Create);
 
         if(result.HasError)
-            return result.Error.Value;
-
-        return await Handle(result.Value, repository.AssignAsASupplier);
+            return result.Error!.Value;
+        return await Handle(result.Value, repository.AssignAsASupplier!, repository.HasSupplierRole);
     }
 
-    private async Task<OneOf<Success, NotFound, Error>> Handle<TEntity>
-    (TEntity entity, Func<TEntity, Task> func) where TEntity : IEntity<int>
+    private async Task<OneOf<Success, NotFound, AlreadyExists, Error>> Handle<TEntity>
+    (TEntity entity, Func<TEntity, Task> save, Func<int, Task<bool>> checkIfExists) where TEntity : IEntity<int>
     {   
-        var exists = await thirdpartyRepository.ExistsAsync(entity.Key);
+        if(await checkIfExists(entity.Key))
+            return new AlreadyExists();
+
+        var exists = await repository.ExistsAsync(entity.Key);
 
         if (!exists)
             return new NotFound();
 
-        await func(entity);
+        await save(entity);
 
         await SaveChangesAsync();
 
         return new Success();
     }
 
-    internal async Task<OneOf<Success<int>, NotFound, Error>> AssingRole(AssignRoleCommand command)
-    {
-        var exists = await thirdpartyRepository.ExistsAsync(command.ThirdpartyId);
-
-        if (!exists)
-            return new NotFound();
-
-        var result = ThirdpartyRoleOperations.Create(command.ThirdpartyId, command.Code);
-        if (result.HasError)
-            return result.Error.Value;
-        
-        var roleId = await repository.AssignRole(result.Value);
-
-        return new Success<int>(roleId);
-    }
     
     private static Shared.Results.Result<T> CreateRolFromCommand<T>(AssignRoleCommand command, 
     Func<ThirdpartyRole, Shared.Results.Result<T>> operation)
@@ -73,8 +62,9 @@ public sealed class AssignRoleHandler
         var result = ThirdpartyRoleOperations.Create(command.ThirdpartyId, command.Code);
 
         if(result.HasError)
-            return Shared.Results.Result<T>.Failure(result.Error.Value);
+            return Shared.Results.Result<T>.Failure(result.Error!.Value);
         
+
         return operation(result.Value);
     }
 

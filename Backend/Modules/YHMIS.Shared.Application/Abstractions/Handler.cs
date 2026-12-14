@@ -1,4 +1,4 @@
-namespace YHMIS.Shared.Abstractions;
+namespace YHMIS.Shared.Application.Abstractions;
 
 public abstract class Handler(IUnitOfWork unitOfWork) : IHandler
 {
