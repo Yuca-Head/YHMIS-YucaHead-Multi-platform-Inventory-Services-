@@ -1,20 +1,20 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
-  <ItemGroup>
-    <ProjectReference Include="..\..\Backend\Modules\YHMIS.Shared\YHMIS.Shared.csproj" />
-    <ProjectReference Include="..\..\Backend\Modules\Inventory\YHMIS.Inventory.Domain\YHMIS.Inventory.Domain.csproj" />
-    <ProjectReference Include="..\..\Backend\Modules\Thirdparty\YHMIS.Thirdparty.Domain\YHMIS.Thirdparty.Domain.csproj" />
-    <ProjectReference Include="..\..\Backend\Modules\Product\YHMIS.Product.Domain\YHMIS.Product.Domain.csproj" />
-    <ProjectReference Include="..\..\Backend\Modules\YHMIS.Shared.Application\YHMIS.Shared.Application.csproj" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
-  </ItemGroup>
-
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Backend\Modules\Inventory\YHMIS.Inventory.Domain\YHMIS.Inventory.Domain.csproj" />
+    <ProjectReference Include="..\..\Backend\Modules\Thirdparty\YHMIS.Thirdparty.Domain\YHMIS.Thirdparty.Domain.csproj" />
+    <ProjectReference Include="..\..\Backend\Modules\Product\YHMIS.Product.Domain\YHMIS.Product.Domain.csproj" />
+    <ProjectReference Include="..\..\Backend\Modules\YHMIS.Shared.Application\YHMIS.Shared.Application.csproj" />
+    </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
+  </ItemGroup>
+
 </Project>

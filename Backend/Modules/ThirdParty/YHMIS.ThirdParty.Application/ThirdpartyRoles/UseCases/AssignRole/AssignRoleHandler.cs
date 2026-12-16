@@ -26,7 +26,7 @@ public sealed class AssignRoleHandler
 
         if(result.HasError)
             return result.Error!.Value;
-        return await Handle(result.Value, repository.AssignAsACustomer, repository.HasCustomerRole);
+        return await Handle(result.Value, repository.AssignAsACustomer, repository.HasCustomerRole, result.Value.Role.Code);
     }
     public async Task<OneOf<Success, NotFound, AlreadyExists, Error>> HandleForSupplier(AssignRoleCommand command)
     {
@@ -34,14 +34,16 @@ public sealed class AssignRoleHandler
 
         if(result.HasError)
             return result.Error!.Value;
-        return await Handle(result.Value, repository.AssignAsASupplier!, repository.HasSupplierRole);
+        return await Handle(result.Value, repository.AssignAsASupplier!, repository.HasSupplierRole, result.Value.Role.Code);
     }
 
     private async Task<OneOf<Success, NotFound, AlreadyExists, Error>> Handle<TEntity>
-    (TEntity entity, Func<TEntity, Task> save, Func<int, Task<bool>> checkIfExists) where TEntity : IEntity<int>
+    (TEntity entity, Func<TEntity, Task> save, Func<int, Task<bool>> checkIfExists, string? code) where TEntity : IEntity<int>
     {   
-        if(await checkIfExists(entity.Key))
+        var codeExists = code is not null && await repository.CodeExistsAsync(code);
+        if(await checkIfExists(entity.Key) || codeExists)
             return new AlreadyExists();
+        
 
         var exists = await repository.ExistsAsync(entity.Key);
 

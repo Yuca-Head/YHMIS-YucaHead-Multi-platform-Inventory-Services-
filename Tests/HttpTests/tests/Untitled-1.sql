@@ -1,5 +1,4 @@
-SELECT sr."ThirdPartyRoleId", tpr."Code", tpr."Status" FROM "Thirdparties"."SupplierRoles" sr
-INNER JOIN "Thirdparties"."ThirdPartyRoles" tpr ON sr."ThirdPartyRoleId" = tpr."ThirdPartyId"
+SELECT * FROM "Thirdparties"."ThirdpartyRolesInfo"
 
 SELECT * FROM "Thirdparties"."Thirdparties"
 

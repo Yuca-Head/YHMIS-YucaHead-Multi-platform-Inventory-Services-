@@ -173,3 +173,57 @@ func TestAssignSupplier_NotFound(t *testing.T) {
 		)
 	}
 }
+
+func TestAssignCustomer_BadRequest_Repeated(t *testing.T) {
+	config := helpers.LoadConfig(t)
+	token := helpers.GetAccessToken(t, config)
+
+	// Create a thirdparty that is not yet a customer.
+	id := createThirdpartyForRole(t, token, config.BaseURL, true, nil)
+
+	res := assignRolePost(
+		t,
+		token,
+		config.BaseURL,
+		id,
+		"customer",
+	)
+
+	defer res.Body.Close()
+
+	if res.StatusCode != http.StatusBadRequest {
+		helpers.ReadPlainTextResponse(*res, t)
+		t.Log(res)
+		t.Errorf(
+			"Expected: 400 BAD REQUEST, Gotten: %v",
+			res.Status,
+		)
+	}
+}
+
+func TestAssignSupplier_BadRequest_Repeated(t *testing.T) {
+	config := helpers.LoadConfig(t)
+	token := helpers.GetAccessToken(t, config)
+
+	// Create a thirdparty that is not yet a customer.
+	id := createThirdpartyForRole(t, token, config.BaseURL, false, nil)
+
+	res := assignRolePost(
+		t,
+		token,
+		config.BaseURL,
+		id,
+		"supplier",
+	)
+
+	defer res.Body.Close()
+
+	if res.StatusCode != http.StatusBadRequest {
+		helpers.ReadPlainTextResponse(*res, t)
+		t.Log(res)
+		t.Errorf(
+			"Expected: 400 BAD REQUEST, Gotten: %v",
+			res.Status,
+		)
+	}
+}

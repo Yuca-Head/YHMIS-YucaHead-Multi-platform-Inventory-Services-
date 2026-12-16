@@ -13,7 +13,7 @@ public sealed class YhmisDbContext(
     public DbSet<Thirdparty> Thirdparty {get;set;}
     public DbSet<ThirdpartyRole> Roles {get; set;}
     public DbSet<CustomerRole> Customers {get; set;}
-        public DbSet<SupplierRole> Suppliers {get; set;} 
+    public DbSet<SupplierRole> Suppliers {get; set;} 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);

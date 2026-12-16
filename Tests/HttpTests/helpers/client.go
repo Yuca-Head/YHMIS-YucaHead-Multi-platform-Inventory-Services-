@@ -90,6 +90,7 @@ func GetAccessToken(
 
 func ReadPlainTextResponse(res http.Response, t *testing.T) {
 
+	t.Helper()
 	body, err := io.ReadAll(res.Body)
 	if err != nil {
 		t.Fatalf("Cannot read response body: %v", err)

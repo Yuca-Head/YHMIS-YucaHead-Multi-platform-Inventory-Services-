@@ -3,6 +3,7 @@ using OneOf;
 using OneOf.Types;
 using YHMIS.Shared.Abstractions;
 using YHMIS.Shared.Application.Abstractions;
+using YHMIS.Shared.Application.Results;
 using YHMIS.Thirdparty.Application.Mappers;
 using YHMIS.Thirdparty.Application.Thirdparties.Contracts;
 using YHMIS.Thirdparty.Application.Thirdparties.Dtos;
@@ -17,7 +18,7 @@ namespace YHMIS.Thirdparty.Application.Thirdparties.UseCases.Create;
 public sealed class CreateHandler(IThirdpartyRepository repository, IThirdpartyRoleRepository roleRepository, IUnitOfWork unitOfWork)
 : Handler(unitOfWork)
 {
-    public async Task<OneOf<Success<ThirdpartyDto>, Shared.Results.Error>> Handle(CreateCommand command)
+    public async Task<OneOf<Success<ThirdpartyDto>, AlreadyExists, Shared.Results.Error>> Handle(CreateCommand command)
     {
 
         if(!command.IsCustomer && !command.IsSupplier)
@@ -27,13 +28,17 @@ public sealed class CreateHandler(IThirdpartyRepository repository, IThirdpartyR
 
         if(operation.HasError)
             return operation.Error ?? throw new Exception("UNEXPECTED EXCEPTION; Error from result must be not null");
+        
+        if(await roleRepository.CodeExistsAsync(command.Code!))
+            return new AlreadyExists();
 
         var id = await repository.AddAsync(operation.Value!);
         
         var roleResult = ThirdpartyRoleOperations.Create(id, command.Code);
 
         if(roleResult.HasError)
-            return roleResult.Error.Value;
+            return roleResult.Error!.Value;
+
         await SaveChangesAsync();
 
         var role = roleResult.Value;

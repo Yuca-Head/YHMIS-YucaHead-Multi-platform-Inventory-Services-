@@ -1,4 +1,6 @@
 
+using System.Linq.Expressions;
+using YHMIS.Shared.Application.Abstractions;
 using YHMIS.Shared.Results;
 using YHMIS.Thirdparty.Application.Thirdparties.Dtos;
 using YHMIS.Thirdparty.Domain.Roles;
@@ -7,7 +9,7 @@ using ThirdpartyE = YHMIS.Thirdparty.Domain.Thirdparties;
 
 namespace YHMIS.Thirdparty.Application.Thirdparties.Contracts;
 
-public interface IThirdpartyRepository
+public interface IThirdpartyRepository : IRepository<int, ThirdpartyE.Thirdparty>
 {
     /// <summary>
     /// Creates a new third-party.
@@ -17,5 +19,9 @@ public interface IThirdpartyRepository
 
     Task<bool> ExistsAsync(int id);
 
+
     Task<ThirdpartyE.Thirdparty?> GetLastAsync();
+
+    Task<IEnumerable<ThirdpartyWithRoles>> GetWithRolesAsync
+    (IEnumerable<int> thirdpartyIds);
 }

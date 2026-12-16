@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using YHMIS.Thirdparty.Application.ThirdpartyRoles.UseCases.AssignRole;
+using YHMIS.Thirdparty.Application.ThirdpartyRoles.UseCases.Get;
 
 namespace YHMIS.API.Features.Thirdparty;
 
@@ -8,7 +9,7 @@ namespace YHMIS.API.Features.Thirdparty;
 [ApiController]
 [Authorize]
 [Route("api/thirdparty")]
-public sealed class ThirdpartyRoleController(AssignRoleHandler handler) : Controller
+public sealed class ThirdpartyRoleController(AssignRoleHandler handler, GetHandler getHandler) : Controller
 {   
     [HttpPost("{id}/roles/customer/assign")]
     public async Task<IActionResult> AssignCustomerRole(int id)
@@ -37,4 +38,30 @@ public sealed class ThirdpartyRoleController(AssignRoleHandler handler) : Contro
             error => BadRequest(error.Message)
         );
     }
+
+    [HttpGet("{id:int}/customer")]
+    public async Task<IActionResult> GetCustomer(int id)
+    {
+        var result = await getHandler.GetCustomer(id);
+
+        return result.Match<IActionResult>(
+            success => Ok(success.Value),
+            notFound => NotFound()
+        );
+    }
+
+    [HttpGet("{id:int}/supplier")]
+    public async Task<IActionResult> GetSupplier(int id)
+    {
+        var result = await getHandler.GetSupplier(id);
+
+        return result.Match<IActionResult>(
+            success => Ok(success.Value),
+            notFound => NotFound()
+        );
+    }
+
+
+
+
 }

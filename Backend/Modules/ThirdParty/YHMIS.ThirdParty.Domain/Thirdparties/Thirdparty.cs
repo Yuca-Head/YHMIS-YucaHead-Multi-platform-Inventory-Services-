@@ -24,7 +24,7 @@ public sealed class Thirdparty : IEntity<int>
     internal const int RucLenth = 14;
 
     public int Key {get; private init;}
-    public string Name {get; internal set;}
+    public string Name {get; internal set;} = "";
 
     public string? RUC {get; internal set;}
 }

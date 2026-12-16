@@ -7,7 +7,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\YHMIS.Shared\YHMIS.Shared.csproj" />
     <ProjectReference Include="..\YHMIS.Identity.Application\YHMIS.Identity.Application.csproj" />
     <ProjectReference Include="..\..\..\..\Infrastructure\Shared.Infrastructure.PostgreSQL\Shared.Infrastructure.PostgreSQL.csproj" />
   </ItemGroup>
