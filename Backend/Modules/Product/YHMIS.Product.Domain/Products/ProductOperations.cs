@@ -15,7 +15,7 @@ public static class ProductOperations
     /// </summary>
     /// <returns>If parameters are valid: New product. Else: Error</returns>
     public static Result<Product> Create(int id, string name, string sku,
-    UnitOfMeasure unitOfMeasure, Category category, Brand brand, string? description, bool isActive = true)
+    UnitOfMeasure unitOfMeasure, Category category, Brand? brand, string? description, bool isActive = true)
     {
         if(id < 0)
             return Result<Product>.Failure(new("Product.Invalid.Id", "Id cannot be negative"));
@@ -30,7 +30,7 @@ public static class ProductOperations
         if(invalidSKU.HasValue)
             return Result<Product>.Failure(invalidSKU.Value);
         
-        return Result<Product>.Success(new(id, name, sku, unitOfMeasure, category, brand, description, isActive));
+        return Result<Product>.Success(new(id, name, sku, unitOfMeasure, category, brand ?? null, description, isActive));
     }
 
 

@@ -11,7 +11,7 @@ public static class DependencyInjection
         this IServiceCollection services)
     {
         services.AddScoped<LoginHandler>();
-        services.AddScoped<CreateUserHandler>();
+        services.AddScoped<CreateUserHandler>();    
         services.AddScoped<GetUserHandler>();
 
         return services;

@@ -24,8 +24,14 @@ public readonly record struct Error(string Code, string Message, Exception? Exce
     #region Static methods
 
     public static Error? FromNameRule(string name, string className)
-    => !string.IsNullOrWhiteSpace(name) ? null :
-    new(Code : className+".Invalid.Name", Message : "Name cannot be empty");
+    => string.IsNullOrWhiteSpace(name) 
+    ? new(Code : className+".Invalid.Name", Message : "Name cannot be empty") : 
+    null ;
+
+    public static Error? FromNameLengthRule(string name, string className)
+    => name.Length > 100
+    ? new(Code : className+".Invalid.Name", Message : "Name cannot have more than 100 words") : 
+    null ;
 
     public static Error? FromCodeRule(string code, int lenght, string className, string propertyName = "Code")
     {

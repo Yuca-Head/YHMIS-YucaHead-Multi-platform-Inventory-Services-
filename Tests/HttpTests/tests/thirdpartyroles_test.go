@@ -23,7 +23,7 @@ func assignRolePost(
 	t.Helper()
 
 	endpoint := fmt.Sprintf(
-		"%s/api/thirdparty/%d/roles/%s/assign",
+		"%s/api/thirdparty/%d/%s/assign",
 		strings.TrimRight(baseURL, "/"),
 		thirdpartyId,
 		role,

@@ -5,10 +5,11 @@ namespace YHMIS.Product.Domain.UnitsOfMeasure;
 
 public sealed class UnitOfMeasure : IEntity<int>
 {
-    internal UnitOfMeasure(int id, string name)
+    internal UnitOfMeasure(int id, string name,string abreviattion)
     {
         Key = id;
         Name = name;
+        Abreviattion = abreviattion;
     }
 
     private UnitOfMeasure() { }
@@ -20,4 +21,10 @@ public sealed class UnitOfMeasure : IEntity<int>
         get;
         internal set => field = value.Trim();
     } = "";
+
+    public string? Abreviattion
+    {
+        get;
+        internal set => field = value!.Trim();
+    } = string.Empty;
 }

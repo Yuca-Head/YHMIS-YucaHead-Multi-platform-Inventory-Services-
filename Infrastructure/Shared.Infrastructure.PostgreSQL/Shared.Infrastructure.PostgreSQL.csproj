@@ -4,6 +4,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <UserSecretsId>ee61dad1-b397-4fd4-928e-1edbed528112</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>
@@ -11,7 +12,9 @@
     <ProjectReference Include="..\..\Backend\Modules\Thirdparty\YHMIS.Thirdparty.Domain\YHMIS.Thirdparty.Domain.csproj" />
     <ProjectReference Include="..\..\Backend\Modules\Product\YHMIS.Product.Domain\YHMIS.Product.Domain.csproj" />
     <ProjectReference Include="..\..\Backend\Modules\YHMIS.Shared.Application\YHMIS.Shared.Application.csproj" />
-    </ItemGroup>
+    <ProjectReference Include="..\..\Backend\Modules\YHMIS.Shared\YHMIS.Shared.csproj" />
+    <ProjectReference Include="..\..\Backend\Modules\Product\YHMIS.Product.Domain\YHMIS.Product.Domain.csproj" />
+  </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />

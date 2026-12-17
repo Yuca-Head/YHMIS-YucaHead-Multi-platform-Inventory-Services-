@@ -11,9 +11,14 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.OpenApi;
 using Shared.Infrastructure.PostgreSQL.Persistence;
 using YHMIS.Shared.Abstractions;
+using Shared.Infrastructure.PostgreSQL.UnitsOfWork;
+using YHMIS.Product.Infrastructure;
+using YHMIS.Product.Application;
+using Microsoft.EntityFrameworkCore;
 using YHMIS.Thirdparty.Application;
 using Shared.Infrastructure.PostgreSQL.UnitsOfWork;
 using YHMIS.Thirdparty.Infrastructure;
+using YHMIS.Shared.Application.Abstractions;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -25,6 +30,8 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 
 //Shared repository
+builder.Services.AddDbContext<YhmisDbContext>(options => options.UseNpgsql(builder.Configuration.GetConnectionString("Pre-Production")));
+builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 builder.Services.AddInfrastructure(builder.Configuration);
 
 // Modules
@@ -41,6 +48,10 @@ builder.Services.AddInfrastructure(builder.Configuration);
 
         
 
+    //products
+    builder.Services
+        .AddProductInfrastructure()
+        .AddProductApplication();
 
 // JWT
 builder.Services.Configure<JwtOptions>(
