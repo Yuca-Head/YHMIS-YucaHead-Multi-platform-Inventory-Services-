@@ -17,7 +17,6 @@ public static class DependencyInjection
             options.UseNpgsql(
                 configuration.GetConnectionString("Default")));
 
-
         services
             .AddIdentityCore<User>()
             .AddRoles<IdentityRole<int>>()

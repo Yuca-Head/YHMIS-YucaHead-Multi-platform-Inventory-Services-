@@ -2,9 +2,10 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\Backend\Modules\YHMIS.Shared\YHMIS.Shared.csproj" />
+    <ProjectReference Include="..\..\Backend\Modules\Product\YHMIS.Product.Domain\YHMIS.Product.Domain.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
+    <ItemGroup>
     <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
   </ItemGroup>
 
@@ -12,6 +13,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <UserSecretsId>ee61dad1-b397-4fd4-928e-1edbed528112</UserSecretsId>
   </PropertyGroup>
 
 </Project>

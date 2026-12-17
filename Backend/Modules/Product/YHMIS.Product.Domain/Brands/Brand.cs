@@ -9,6 +9,8 @@ public sealed class Brand : IEntity<int>
         Key = id;
         Name = name;
     }
+    
+    private Brand(){}
 
     public int Key { get; private init; } = -1;
     public string Name { get; internal set => field = value.Trim(); } = "";
