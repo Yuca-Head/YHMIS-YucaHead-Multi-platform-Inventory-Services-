@@ -2,6 +2,7 @@ using OneOf;
 using OneOf.Types;
 using YHMIS.Shared.Application.Models;
 using YHMIS.Shared.Application.Results;
+using YHMIS.Shared.Application.Util;
 using YHMIS.Thirdparty.Application.Mappers;
 using YHMIS.Thirdparty.Application.Thirdparties.Contracts;
 using YHMIS.Thirdparty.Application.Thirdparties.Dtos;
@@ -33,13 +34,14 @@ public sealed class GetWithRolesHandler(IThirdpartyRepository repository, IThird
         
         return new Success<ThirdpartyWithRoles>(new (tp.ToDto(), customerDto, supplierDto));
     }
-    public async Task<PagedResult<int, ThirdpartyWithRoles>> GetPage(PagedRequest<int?, ThirdpartyWithRoles> request)
+    public async Task<PagedResult<int, ThirdpartyWithRoles>> GetPage(PagedRequest<int?> request)
     {
         var pagedRoles = await (request.Cursor is null ?  repository.GetPage(request.PageSize) : 
         repository.GetPage(request.Cursor.Value, request.PageSize, null));
 
         var dtos = await repository.GetWithRolesAsync(pagedRoles.Items.Select(x => x.Key));
         
-        return new([.. dtos], pagedRoles.NextCursor, pagedRoles.PageSize, pagedRoles.HasMore);
+        return pagedRoles.Map(dtos);
     }
+
 }

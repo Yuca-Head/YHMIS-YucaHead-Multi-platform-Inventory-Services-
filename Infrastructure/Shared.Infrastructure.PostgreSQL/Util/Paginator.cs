@@ -6,12 +6,29 @@ using YHMIS.Shared.Application.Results;
 
 namespace Shared.Infrastructure.PostgreSQL.Util;
 
-public sealed class Paginator<TKey, TEntity>(DbSet<TEntity> dbSet,
-Expression<Func<TEntity, TKey>> keySelector) where TEntity : class, IEntity<TKey>
+public class Paginator<TKey, TEntity> where TEntity : class, IEntity<TKey>
 {
-    private readonly Expression<Func<TEntity, TKey>> _keySelector = keySelector;
-    private readonly Func<TEntity, TKey> _keyAccessor = keySelector.Compile();
-    private readonly DbSet<TEntity> DbSet = dbSet;
+
+    public Paginator(DbSet<TEntity> dbSet, Expression<Func<TEntity, TKey>> keySelector, 
+    Func<TKey, Expression<Func<TEntity, bool>>>? cursorPredicate = null)
+    {
+        _keyAccessor = keySelector.Compile();
+        _keySelector = keySelector;
+        _dbSet = dbSet;
+
+        CursorPredicate = cursorPredicate ?? BuildCursorPredicate;
+    }
+    private readonly Expression<Func<TEntity, TKey>> _keySelector;
+    private readonly Func<TEntity, TKey> _keyAccessor;
+    public Expression<Func<TEntity, TKey>>? SecondKeySelector {get; init;} = null;
+    private readonly DbSet<TEntity> _dbSet;
+
+
+    /// <summary>
+    /// Creates the expression used to retrieve entities whose keys
+    /// come after the specified cursor.
+    /// </summary>
+    public Func<TKey, Expression<Func<TEntity, bool>>> CursorPredicate {get;}
 
     public Task<PagedResult<TKey, TEntity>> GetPage(int pageSize, Expression<Func<TEntity, bool>>? predicate = null)
     => GetPageInternal(default!, pageSize, false, predicate);
@@ -27,17 +44,23 @@ Expression<Func<TEntity, TKey>> keySelector) where TEntity : class, IEntity<TKey
         if (pageSize <= 0 || pageSize == int.MaxValue)
             throw new ArgumentOutOfRangeException(nameof(pageSize));
 
-        IQueryable<TEntity> query = DbSet.AsNoTracking();
+        IQueryable<TEntity> query = _dbSet.AsNoTracking();
 
         if (hasCursor)
-            query = query.Where(BuildCursorPredicate(cursor));
+            query = query.Where(CursorPredicate(cursor));
         if (predicate is not null)
             query = query.Where(predicate);
 
-        var items = await query
+        var items = SecondKeySelector is null ? await query
             .OrderBy(_keySelector)
             .Take(pageSize + 1)
-            .ToListAsync();
+            .ToListAsync() 
+            :
+            await query
+            .OrderBy(_keySelector)
+            .ThenBy(SecondKeySelector)
+            .Take(pageSize + 1)
+            .ToListAsync() ;
 
         var hasMore = items.Count > pageSize;
 
@@ -77,7 +100,7 @@ Expression<Func<TEntity, TKey>> keySelector) where TEntity : class, IEntity<TKey
 
         return Expression.Lambda<Func<TEntity, bool>>(
             comparison,
-            parameter);
+            parameter); 
     }
 
 

@@ -1,4 +1,5 @@
 using YHMIS.Shared.Abstractions;
+using YHMIS.Thirdparty.Domain.Roles.SupplierRole.SupplierProducts;
 
 namespace YHMIS.Thirdparty.Domain.Roles.SupplierRole;
 
@@ -16,8 +17,6 @@ public sealed partial record SupplierRole : IEntity<int>
     /// Third-party id.
     /// </summary>
     public int Key {get;}
-    
-
 
 
 }

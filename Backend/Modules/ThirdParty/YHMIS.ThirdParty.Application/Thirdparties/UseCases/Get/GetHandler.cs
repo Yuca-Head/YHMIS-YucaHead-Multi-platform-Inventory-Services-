@@ -2,6 +2,7 @@ using OneOf;
 using OneOf.Types;
 using YHMIS.Shared.Application.Models;
 using YHMIS.Shared.Application.Results;
+using YHMIS.Shared.Application.Util;
 using YHMIS.Shared.Results;
 using YHMIS.Thirdparty.Application.Mappers;
 using YHMIS.Thirdparty.Application.Thirdparties.Contracts;
@@ -21,5 +22,12 @@ public sealed class GetHandler(IThirdpartyRepository repository)
         return new Success<ThirdpartyDto>(entity.ToDto());
     }
     
+
+    public async Task<PagedResult<int, ThirdpartyDto>> GetPageAsync(PagedRequest<int?> request)
+    => (await 
+        (request.Cursor is null ? 
+        repository.GetPage(request.PageSize) :
+        repository.GetPage(request.Cursor.Value, request.PageSize, null)))
+        .Map(x => x.ToDto());
     
 }

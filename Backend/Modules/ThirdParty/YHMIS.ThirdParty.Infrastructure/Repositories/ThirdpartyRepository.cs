@@ -14,9 +14,9 @@ public sealed class ThirdpartyRepository(YhmisDbContext context) :
 Repository<int, Domain.Thirdparties.Thirdparty, YhmisDbContext> (new(context.Thirdparty, context)), IThirdpartyRepository
 {
     protected override YhmisDbContext Context { get => base.Context; init => base.Context = value; }
-    public async Task<int> AddAsync(Domain.Thirdparties.Thirdparty thirdparty)
+    public  async Task<int> AddAsync(Domain.Thirdparties.Thirdparty thirdparty)
     {
-        await Context.Thirdparty.AddAsync(thirdparty);
+        Context.Thirdparty.Add(thirdparty);
         return await GetNextId();
     }
 

@@ -26,7 +26,13 @@ public sealed class AssignRoleHandler
 
         if(result.HasError)
             return result.Error!.Value;
+#pragma warning disable CS8631 // The type cannot be used as type parameter in the generic type or method. Nullability of type argument doesn't match constraint type.
+#pragma warning disable CS8602 // Dereference of a possibly null reference.
+#pragma warning disable CS8622 // Nullability of reference types in type of parameter doesn't match the target delegate (possibly because of nullability attributes).
         return await Handle(result.Value, repository.AssignAsACustomer, repository.HasCustomerRole, result.Value.Role.Code);
+#pragma warning restore CS8622 // Nullability of reference types in type of parameter doesn't match the target delegate (possibly because of nullability attributes).
+#pragma warning restore CS8602 // Dereference of a possibly null reference.
+#pragma warning restore CS8631 // The type cannot be used as type parameter in the generic type or method. Nullability of type argument doesn't match constraint type.
     }
     public async Task<OneOf<Success, NotFound, AlreadyExists, Error>> HandleForSupplier(AssignRoleCommand command)
     {
@@ -34,7 +40,11 @@ public sealed class AssignRoleHandler
 
         if(result.HasError)
             return result.Error!.Value;
+#pragma warning disable CS8631 // The type cannot be used as type parameter in the generic type or method. Nullability of type argument doesn't match constraint type.
+#pragma warning disable CS8602 // Dereference of a possibly null reference.
         return await Handle(result.Value, repository.AssignAsASupplier!, repository.HasSupplierRole, result.Value.Role.Code);
+#pragma warning restore CS8602 // Dereference of a possibly null reference.
+#pragma warning restore CS8631 // The type cannot be used as type parameter in the generic type or method. Nullability of type argument doesn't match constraint type.
     }
 
     private async Task<OneOf<Success, NotFound, AlreadyExists, Error>> Handle<TEntity>
@@ -67,7 +77,7 @@ public sealed class AssignRoleHandler
             return Shared.Results.Result<T>.Failure(result.Error!.Value);
         
 
-        return operation(result.Value);
+        return operation(result.Value!);
     }
 
 

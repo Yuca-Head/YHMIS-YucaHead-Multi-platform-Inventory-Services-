@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using Shared.Infrastructure.PostgreSQL.Abstractions;
 using Shared.Infrastructure.PostgreSQL.Persistence;
 using Shared.Infrastructure.PostgreSQL.Util;
+using YHMIS.Shared.Application.Models;
 using YHMIS.Shared.Application.Results;
 using YHMIS.Shared.Results;
 using YHMIS.Thirdparty.Application.Mappers;
@@ -12,6 +13,7 @@ using YHMIS.Thirdparty.Application.ThirdpartyRoles.Contracts;
 using YHMIS.Thirdparty.Domain.Roles;
 using YHMIS.Thirdparty.Domain.Roles.CustomerRole;
 using YHMIS.Thirdparty.Domain.Roles.SupplierRole;
+using YHMIS.Thirdparty.Domain.Roles.SupplierRole.SupplierProducts;
 
 namespace YHMIS.Thirdparty.Infrastructure.Repositories;
 
@@ -24,22 +26,29 @@ Repository<int, ThirdpartyRole, YhmisDbContext>, IThirdpartyRoleRepository
     {
         _supplierPaginator = new(Context.Suppliers, x => x.Key);
         _customerPaginator = new(Context.Customers, x => x.Key);
+        _productsPaginator = new(Context.SupplierProducts, x => x.Key, 
+        cursor => 
+            sp =>
+            sp.SupplierId == cursor.SupplierId &&
+            sp.ProductId > cursor.ProductId
+        ){SecondKeySelector = x => new(x.ProductId, 0)};
     }
     protected override YhmisDbContext Context {get => base.Context; init => base.Context = value;}
 
     private readonly Paginator<int, CustomerRole> _customerPaginator;
     private readonly Paginator<int, SupplierRole> _supplierPaginator;
+    private readonly Paginator<SupplierProductCode, SupplierProduct> _productsPaginator;
 
     public async Task AssignAsASupplier(SupplierRole role)
     {
         Context.Roles.Attach(role.Role);
-        await Context.Suppliers.AddAsync(role);
+        Context.Suppliers.Add(role);
     }
 
     public async Task AssignAsACustomer(CustomerRole role)
     {
         Context.Roles.Attach(role.Role);
-        await Context.Customers.AddAsync(role);
+        Context.Customers.Add(role);
     }
 
     public Task<bool> ExistsAsync(int thirdPartyId)
@@ -48,7 +57,7 @@ Repository<int, ThirdpartyRole, YhmisDbContext>, IThirdpartyRoleRepository
     public async Task<int> AssignRole(ThirdpartyRole role)
     {
         Context.Roles.Attach(role); 
-        await Context.Roles.AddAsync(role);
+        Context.Roles.Add(role);
 
         return await NextId();
     }
@@ -92,5 +101,29 @@ Repository<int, ThirdpartyRole, YhmisDbContext>, IThirdpartyRoleRepository
     public async Task<IEnumerable<SupplierRole>> SupplierWhere(Expression<Func<SupplierRole, bool>> predicate)
     => Context.Suppliers.Where(predicate);
 
+    public async Task<PagedResult<SupplierProductCode, SupplierProduct>> GetSupplierProductsPage
+    (int supplierId, PagedRequest<SupplierProductCode> pagedRequest, Expression<Func<SupplierProduct, bool>>? predicate = null)
+    {
+        var cursor = pagedRequest.Cursor;
+        
+        return await (cursor is null ?
+        _productsPaginator.GetPage(pagedRequest.PageSize, predicate) :
+        _productsPaginator.GetPage(cursor, pagedRequest.PageSize, predicate)
+        );
+    }
 
+    public async Task<(bool SupplierFound, bool ProductFound)> AddProductToSupplier(SupplierProduct supplierProduct)
+    {
+        var existsRole = await HasSupplierRole(supplierProduct.SupplierId);
+        var existsProduct = false/*await Context.Products.AnyAsync(x => x.Key == supplierProduct.ProductId)*/;
+
+        if(!existsRole  || !existsProduct)
+            return (existsRole, existsProduct);
+        
+        Context.SupplierProducts.Add(supplierProduct);
+        return (existsRole, existsProduct);
+    }
+
+    public Task<bool> SupplierHasProduct(int supplierId, int productId)
+    => Context.SupplierProducts.AnyAsync(x => x.SupplierId == supplierId && x.ProductId == productId);
 }

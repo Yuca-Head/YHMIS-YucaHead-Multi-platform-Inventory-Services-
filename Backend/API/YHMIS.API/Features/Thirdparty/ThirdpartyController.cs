@@ -15,7 +15,8 @@ namespace YHMIS.API.Features.Thirdparty;
 [ApiController]
 [Authorize]
 [Route("api/thirdparty")]
-public sealed class ThirdpartyController(CreateHandler createHandler, GetHandler getHandler, GetWithRolesHandler getWithRolesHandler) : Controller
+public sealed class ThirdpartyController
+(CreateHandler createHandler, GetHandler getHandler, GetWithRolesHandler getWithRolesHandler) : ControllerBase
 {
     [HttpPost("create")]
     public async Task<IActionResult> Create(CreateCommand request)
@@ -52,7 +53,11 @@ public sealed class ThirdpartyController(CreateHandler createHandler, GetHandler
         );
     }
 
-    [HttpGet("/withRoles/{cursor:int?}/{pageSize:int}")]
+    [HttpGet("page/{cursor:int?}/{pageSize:int}")]
+    public async Task<IActionResult> GetPage(int? cursor, int pageSize)
+    => Ok(await getHandler.GetPageAsync(new(cursor, pageSize)));
+
+    [HttpGet("withRoles/{cursor:int?}/{pageSize:int}")]
     public async Task<IActionResult> GetWithRolesPage(int? cursor, int pageSize)
     => Ok(await getWithRolesHandler.GetPage(new(cursor, pageSize)));
 }
