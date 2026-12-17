@@ -8,6 +8,7 @@ using YHMIS.Product.Application.Products.Mappers;
 using YHMIS.Shared.Abstractions;
 using OneOf.Types;
 using YHMIS.Product.Application.Brands.Dtos;
+using YHMIS.Shared.Application.Abstractions;
 
 namespace YHMIS.Product.Application.Products.UseCases.Create;
 
@@ -16,7 +17,7 @@ public sealed class CreateProductHandler(
     IBrandRepository brands,
     ICategoryRepository categories,
     IUnitOfMeasureRepository unitsOfMeasure,
-    IUnitOfWork unitOfWork) : Hanlder(unitOfWork)
+    IUnitOfWork unitOfWork) : Handler(unitOfWork)
 {
     public async Task<OneOf<Success<ProductDto>, Shared.Results.Error>> HandleAsync(CreateCommand command,CancellationToken token) 
     {

@@ -3,6 +3,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\YHMIS.Shared\YHMIS.Shared.csproj" />
     <ProjectReference Include="..\YHMIS.Product.Domain\YHMIS.Product.Domain.csproj" PrivateAssets="All" />
+    <ProjectReference Include="..\..\YHMIS.Shared.Application\YHMIS.Shared.Application.csproj" />
   </ItemGroup>
 
   <ItemGroup>

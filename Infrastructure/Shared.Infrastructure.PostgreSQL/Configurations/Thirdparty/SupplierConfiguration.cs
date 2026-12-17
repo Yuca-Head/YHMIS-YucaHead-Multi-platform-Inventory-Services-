@@ -10,15 +10,14 @@ IEntityTypeConfiguration<SupplierRole>
 {
     public void Configure(EntityTypeBuilder<SupplierRole> builder)
     {
-        builder.ToTable("SupplierRoles", "ThirdParties");
+        builder.ToTable("SupplierRoles", "Thirdparties");
 
         builder.HasKey(x => x.Key);
-
         builder.Property(x => x.Key)
-            .HasColumnName("ThirdPartyRoleId");
+        .HasColumnName("ThirdPartyRoleId");
 
         builder.HasOne(x => x.Role)
-            .WithOne()
-            .HasForeignKey<SupplierRole>(x => x.Key);
+        .WithOne()
+        .HasForeignKey<SupplierRole>(x => x.Key);
     }
 }

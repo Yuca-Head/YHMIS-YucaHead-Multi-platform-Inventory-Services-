@@ -18,6 +18,7 @@ using Microsoft.EntityFrameworkCore;
 using YHMIS.Thirdparty.Application;
 using Shared.Infrastructure.PostgreSQL.UnitsOfWork;
 using YHMIS.Thirdparty.Infrastructure;
+using YHMIS.Shared.Application.Abstractions;
 
 var builder = WebApplication.CreateBuilder(args);
 

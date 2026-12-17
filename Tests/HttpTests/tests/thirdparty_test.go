@@ -73,7 +73,7 @@ func TestCreate_Ok(t *testing.T) {
 	config := helpers.LoadConfig(t)
 	token := helpers.GetAccessToken(t, config)
 
-	request := ThirdpartyRequest{Name: "Bane the NOT-Banner", IsSupplier: true, IsCustomer: true}
+	request := ThirdpartyRequest{Name: "Bane the NOT-Banner", IsSupplier: true, IsCustomer: false}
 
 	res := createThirdpartyPost(t, token, config.BaseURL, request)
 	defer res.Body.Close()

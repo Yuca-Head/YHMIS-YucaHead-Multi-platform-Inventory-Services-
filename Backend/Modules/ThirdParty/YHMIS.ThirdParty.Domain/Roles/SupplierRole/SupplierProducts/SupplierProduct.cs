@@ -10,6 +10,8 @@ public record SupplierProduct : IEntity<SupplierProductCode>
         ProductId = id.ProductId;
         Cost = cost is < 0 ? 0 : cost;
     }
+
+    public SupplierProduct(){}
     public SupplierProductCode Key => new(ProductId, SupplierId);
 
     public int SupplierId {get;}
