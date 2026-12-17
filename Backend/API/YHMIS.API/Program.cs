@@ -15,6 +15,9 @@ using Shared.Infrastructure.PostgreSQL.UnitsOfWork;
 using YHMIS.Product.Infrastructure;
 using YHMIS.Product.Application;
 using Microsoft.EntityFrameworkCore;
+using YHMIS.Thirdparty.Application;
+using Shared.Infrastructure.PostgreSQL.UnitsOfWork;
+using YHMIS.Thirdparty.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -28,6 +31,7 @@ builder.Services.AddControllers();
 //Shared repository
 builder.Services.AddDbContext<YhmisDbContext>(options => options.UseNpgsql(builder.Configuration.GetConnectionString("Pre-Production")));
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
+builder.Services.AddInfrastructure(builder.Configuration);
 
 // Modules
 
@@ -35,6 +39,13 @@ builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
     builder.Services
         .AddIdentityApplication()
         .AddIdentityInfrastructure(builder.Configuration);
+    
+    //Thirdparty
+    builder.Services
+        .AddThirdpartyApplication()
+        .AddThirdpartyInfrastructure();
+
+        
 
     //products
     builder.Services

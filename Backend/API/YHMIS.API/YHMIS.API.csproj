@@ -12,6 +12,7 @@
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
     <PackageReference Include="Scalar.AspNetCore" />
     <PackageReference Include="System.IdentityModel.Tokens.Jwt" />
+    <PackageReference Include="Microsoft.Bcl.Cryptography" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design">
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
@@ -24,6 +25,9 @@
     <ProjectReference Include="..\..\..\Infrastructure\Shared.Infrastructure.PostgreSQL\Shared.Infrastructure.PostgreSQL.csproj" />
     <ProjectReference Include="..\..\Modules\Product\YHMIS.Product.Application\YHMIS.Product.Application.csproj"/>
     <ProjectReference Include="..\..\Modules\Product\YHMIS.Product.Infrastructure\YHMIS.Product.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\Modules\Thirdparty\YHMIS.Thirdparty.Application\YHMIS.Thirdparty.Application.csproj" />
+    <ProjectReference Include="..\..\Modules\Thirdparty\YHMIS.Thirdparty.Infrastructure\YHMIS.Thirdparty.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\Modules\YHMIS.Shared.Application\YHMIS.Shared.Application.csproj" />
   </ItemGroup>
 
 </Project>

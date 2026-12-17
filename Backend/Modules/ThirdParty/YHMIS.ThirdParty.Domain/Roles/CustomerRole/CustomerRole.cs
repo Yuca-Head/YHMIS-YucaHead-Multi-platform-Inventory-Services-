@@ -2,7 +2,7 @@ using YHMIS.Shared.Abstractions;
 
 namespace YHMIS.Thirdparty.Domain.Roles.CustomerRole;
 
-public sealed class CustomerRole : IEntity<string>
+public sealed class CustomerRole : IEntity<int>
 {
     internal CustomerRole(ThirdpartyRole role)
     {
@@ -10,11 +10,13 @@ public sealed class CustomerRole : IEntity<string>
         Key = Role.Key;
     }
 
+    private CustomerRole(){}
+
     public ThirdpartyRole Role {get; private init;}
 
 
     /// <summary>
-    /// Role-Code.
+    /// Third-party id.
     /// </summary>
-    public string Key {get;}
-}
+    public int Key {get;}
+}   

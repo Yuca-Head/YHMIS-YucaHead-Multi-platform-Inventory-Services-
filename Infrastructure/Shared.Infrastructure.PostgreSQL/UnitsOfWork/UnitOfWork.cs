@@ -1,5 +1,6 @@
 using Shared.Infrastructure.PostgreSQL.Persistence;
 using YHMIS.Shared.Abstractions;
+using YHMIS.Shared.Application.Abstractions;
 
 namespace Shared.Infrastructure.PostgreSQL.UnitsOfWork;
 

@@ -1,5 +1,11 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
+  <ItemGroup>
+    <ProjectReference Include="..\YHMIS.Thirdparty.Application\YHMIS.Thirdparty.Application.csproj" />
+    <ProjectReference Include="..\YHMIS.Thirdparty.Domain\YHMIS.Thirdparty.Domain.csproj" />
+    <ProjectReference Include="..\..\..\..\Infrastructure\Shared.Infrastructure.PostgreSQL\Shared.Infrastructure.PostgreSQL.csproj" />
+  </ItemGroup>
+
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
