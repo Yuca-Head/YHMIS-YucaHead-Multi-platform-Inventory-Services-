@@ -1,12 +1,11 @@
 <Solution>
-
-    
     <!--Backend-->
     <Folder Name="/Backend/" />
     <Folder Name="/Backend/API/">
         <Project Path="Backend/API/YHMIS.API/YHMIS.API.csproj" />
     </Folder>
     <Folder Name="/Backend/Modules/">
+        <Project Path="Backend/Modules/YHMIS.Shared.Application/YHMIS.Shared.Application.csproj" />
         <Project Path="Backend/Modules/YHMIS.Shared/YHMIS.Shared.csproj" />
     </Folder>
     <Folder Name="/Backend/Modules/Identity/">
@@ -52,10 +51,15 @@
         <Project Path="Clients/AvaloniaUI/YHMIS.AvaloniaUI/YHMIS.AvaloniaUI.csproj" />
         
     </Folder>
+    <Folder Name="/Infrastructure/">
+        <Project Path="Infrastructure/Shared.Infrastructure.PostgreSQL/Shared.Infrastructure.PostgreSQL.csproj" />
+    </Folder>
 
     <!--Tests-->
     <Folder Name="/Tests/" />
-    <Folder Name="/Tests/IntegrationTests/" />
+    <Folder Name="/Tests/IntegrationTests/">
+        <Project Path="Tests/IntegrationTests/Thirdparty.Tests/Thirdparty.Tests.csproj" />
+    </Folder>
 
 
 </Solution>

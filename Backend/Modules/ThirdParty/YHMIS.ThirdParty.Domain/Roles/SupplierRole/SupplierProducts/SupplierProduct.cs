@@ -2,13 +2,17 @@ using YHMIS.Shared.Abstractions;
 
 namespace YHMIS.Thirdparty.Domain.Roles.SupplierRole.SupplierProducts;
 
-public readonly record struct SupplierProduct : IEntity<SupplierProductCode>
+public record SupplierProduct : IEntity<SupplierProductCode>
 {
     public SupplierProduct(SupplierProductCode id, decimal cost)
     {
-        Key = id;
+        SupplierId = id.SupplierId;
+        ProductId = id.ProductId;
         Cost = cost is < 0 ? 0 : cost;
     }
-    public readonly SupplierProductCode Key {get;} 
-    public readonly decimal Cost {get;}
+    public SupplierProductCode Key => new(ProductId, SupplierId);
+
+    public int SupplierId {get;}
+    public int ProductId {get;}
+    public decimal Cost {get;}
 }

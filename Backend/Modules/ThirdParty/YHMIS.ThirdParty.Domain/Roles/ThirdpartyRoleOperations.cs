@@ -4,9 +4,12 @@ namespace YHMIS.Thirdparty.Domain.Roles;
 
 public static class ThirdpartyRoleOperations
 {
-    public static Result<ThirdpartyRole> Create(int id, string code)
+    public static Result<ThirdpartyRole> Create(int id, string? code)
     {
-        var codeRule = Error.FromCodeRule(code, ThirdpartyRole.MinCodeLenth, ThirdpartyRole.MaxCodeLenght, nameof(ThirdpartyRole));
+        Error? codeRule = default; 
+        
+        if(!string.IsNullOrWhiteSpace(code))
+            codeRule = Error.FromCodeRule(code, ThirdpartyRole.MinCodeLenth, ThirdpartyRole.MaxCodeLenght, nameof(ThirdpartyRole));
 
         if(codeRule.HasValue)
             return Result<ThirdpartyRole>.Failure(codeRule.Value);

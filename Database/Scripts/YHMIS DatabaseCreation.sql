@@ -154,7 +154,7 @@ CREATE TABLE IF NOT EXISTS "ThirdParties"."ThirdPartyContacts"
 	REFERENCES "ThirdParties"."ContactTypes" ("Id")
 );
 
-CREATE TABLE IF NOT EXISTS "ThirdParties"."ThirdPartyRoles"
+CREATE TABLE IF NOT EXISTS "Thirdparties"."ThirdPartyRoles"
 (
 	"ThirdPartyId" INT NOT NULL,
 	"Code" VARCHAR(20) NOT NULL,
@@ -172,7 +172,7 @@ CREATE TABLE IF NOT EXISTS "ThirdParties"."SupplierRoles"
 (
 	"ThirdPartyRoleId" INT NOT NULL,
 
-	CONSTRAINT PK_SupplierRoles_ThirdPartyRoleId PRIMARY KEY("ThirdPartyRoleId"),
+	CONSTRAINT PK_SupplierRoles_ThirdPartyRoleId PRIMARY KEY("ThirdPartyRoleId"),	
 
 	CONSTRAINT FK_SupplierRoles_ThirdPartyRoles FOREIGN KEY("ThirdPartyRoleId")
 	REFERENCES "ThirdParties"."ThirdPartyRoles" ("ThirdPartyId")
