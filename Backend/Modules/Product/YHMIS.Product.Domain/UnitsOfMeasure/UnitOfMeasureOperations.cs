@@ -13,17 +13,13 @@ public static class UnitOfMeasureOperations
     /// Si los parámetros son válidos, devuelve la nueva unidad de medida.
     /// De lo contrario, devuelve un error.
     /// </returns>
-    public static Result<UnitOfMeasure> Create(int id, string name,string? abreviattion)
+    public static Result<UnitOfMeasure> Create(int id, string name, string? abbreviation)
     {
-        if (id < 0)
-            return Result<UnitOfMeasure>.Failure(
-                new Error("UnitOfMeasure.Invalid.Id", "Id cannot be negative"));
-
         var nameRule = Error.FromNameRule(name, nameof(UnitOfMeasure));
 
 
         return nameRule.HasValue ? Result<UnitOfMeasure>.Failure(nameRule.Value)
-        : Result<UnitOfMeasure>.Success(new UnitOfMeasure(id, name,abreviattion ?? ""));
+        : Result<UnitOfMeasure>.Success(new UnitOfMeasure(id, name, abbreviation));
     }
     
     /// <summary>

@@ -48,9 +48,11 @@ CREATE TABLE IF NOT EXISTS "Products"."Categories"
 	CONSTRAINT UQ_Categories_Name UNIQUE("Name")
 );
 
+
+
 CREATE TABLE IF NOT EXISTS "Products"."UnitsOfMeasure"
 (
-	"Id" INT GENERATED ALWAYS AS IDENTITY,
+	"Id" INT GENERATED ALWAYS AS IDENTITY (0,1),
 	"Name" VARCHAR(100) NOT NULL,
 	"Abbreviation" VARCHAR(5) NULL, 
 

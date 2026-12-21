@@ -1,4 +1,4 @@
-package httptests
+package auth_tests
 
 import (
 	"encoding/json"

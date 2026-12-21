@@ -25,9 +25,9 @@ public sealed class ThirdpartyController
 
         return result.Match<IActionResult>
         (
-            success => Ok(success.Value),
-            alreadyExists => BadRequest("code already exists"),
-            error => BadRequest(error.Message)
+            success       => Ok(success.Value),
+            alreadyExists => Conflict("code already exists"),
+            error         => BadRequest(error.Message)
         );
     }
 
@@ -37,7 +37,7 @@ public sealed class ThirdpartyController
         var result = await getHandler.Handle(id);
 
         return result.Match<IActionResult>(
-            success => Ok(success.Value),
+            success  => Ok(success.Value),
             notFound => NotFound()
         );
     }
@@ -48,7 +48,7 @@ public sealed class ThirdpartyController
         var result = await getWithRolesHandler.Hadle(id);
 
         return result.Match<IActionResult>(
-            success => Ok(success.Value),
+            success  => Ok(success.Value),
             notFound => NotFound()
         );
     }

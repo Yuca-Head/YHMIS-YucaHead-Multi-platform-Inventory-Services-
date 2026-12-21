@@ -17,7 +17,12 @@ type Config struct {
 }
 
 func LoadConfig(t *testing.T) Config {
-	t.Helper()
+
+	if t != nil {
+		t.Helper()
+	} else {
+		t = &testing.T{}
+	}
 
 	err := godotenv.Load()
 

@@ -1,3 +1,5 @@
+using System.Diagnostics.CodeAnalysis;
+
 namespace YHMIS.Shared.Results;
 
 public record class Result<T>
@@ -10,7 +12,11 @@ public record class Result<T>
 
     public T? Value {get; init;} = default;
     public Error? Error {get; init;} = default;
+
+    [MemberNotNullWhen(true, nameof(Error))]
     public bool HasError => !IsSuccess;
+    
+    [MemberNotNullWhen(true, nameof(Value))]
     public bool IsSuccess {get; private init;} = false;
 
 

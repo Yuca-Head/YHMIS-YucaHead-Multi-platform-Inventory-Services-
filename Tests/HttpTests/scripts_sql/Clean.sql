@@ -1,0 +1,15 @@
+
+--Thirdparties
+TRUNCATE TABLE "Thirdparties"."Thirdparties" RESTART IDENTITY CASCADE;   
+
+TRUNCATE TABLE "Common"."thirdparty_counters" RESTART IDENTITY CASCADE;
+
+
+--Products
+TRUNCATE TABLE "Products"."Products" RESTART IDENTITY CASCADE;
+
+TRUNCATE TABLE "Products"."Categories" RESTART IDENTITY CASCADE;
+
+TRUNCATE TABLE "Products"."Brands" RESTART IDENTITY CASCADE;
+
+TRUNCATE TABLE "Products"."UnitsOfMeasure" RESTART IDENTITY CASCADE;

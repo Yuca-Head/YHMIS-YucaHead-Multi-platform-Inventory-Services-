@@ -16,7 +16,6 @@ using YHMIS.Product.Infrastructure;
 using YHMIS.Product.Application;
 using Microsoft.EntityFrameworkCore;
 using YHMIS.Thirdparty.Application;
-using Shared.Infrastructure.PostgreSQL.UnitsOfWork;
 using YHMIS.Thirdparty.Infrastructure;
 using YHMIS.Shared.Application.Abstractions;
 
@@ -45,9 +44,7 @@ builder.Services.AddInfrastructure(builder.Configuration);
     builder.Services
         .AddThirdpartyApplication()
         .AddThirdpartyInfrastructure();
-
         
-
     //products
     builder.Services
         .AddProductInfrastructure()
@@ -101,6 +98,9 @@ builder.Services.AddAuthorization();
 // OpenAPI
 builder.Services.AddOpenApi(options =>
 {
+
+    options.CreateSchemaReferenceId = type => type.Type.FullName;
+    
     // Declarar autenticación Bearer
     options.AddDocumentTransformer((document, _, _) =>
     {

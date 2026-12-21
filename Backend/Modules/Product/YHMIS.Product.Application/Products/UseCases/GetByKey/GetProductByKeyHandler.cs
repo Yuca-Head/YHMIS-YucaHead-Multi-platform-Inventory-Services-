@@ -13,7 +13,7 @@ namespace YHMIS.Product.Application.Products.UseCases.GetByKey;
 public sealed class GetProductByKeyHandler(IUnitOfWork unitOfWork, IProductRepository productRepository) :
 Handler(unitOfWork)
 {
-    public async Task<OneOf<Success<ProductDto>,NotFound,Shared.Results.Error>> GetProductByKeyAsync(int id)
+    public async Task<OneOf<Success<ProductDto>, NotFound, Shared.Results.Error>> GetProductByKeyAsync(int id)
     {
         if(id is <= 0)
             return new Shared.Results.Error("Id is no valid","Product id is supposed to be higher than zero");

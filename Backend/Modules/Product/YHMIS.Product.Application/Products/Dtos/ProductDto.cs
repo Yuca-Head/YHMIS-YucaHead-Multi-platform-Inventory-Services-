@@ -6,4 +6,4 @@ namespace YHMIS.Product.Application.Products.Dtos;
 
 //
 public sealed record ProductDto(int Id,string Name,string SKU,string Description,
-CategoryDto categoryDto,BrandDto brandDto,UnitOfMeasureDto UMDto);
+CategoryDto CategoryDto,BrandDto BrandDto, UnitOfMeasureDto UMDto);

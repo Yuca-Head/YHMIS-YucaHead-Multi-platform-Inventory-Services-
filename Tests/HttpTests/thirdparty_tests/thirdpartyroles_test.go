@@ -1,4 +1,4 @@
-package httptests
+package thirdparty_tests
 
 import (
 	"encoding/json"
@@ -82,9 +82,10 @@ func createThirdpartyForRole(
 
 //tests
 
+// Assign a supplier the customer role.
 func TestAssignCustomer_Ok(t *testing.T) {
 	config := helpers.LoadConfig(t)
-	token := helpers.GetAccessToken(t, config)
+	token := token
 
 	// Create a thirdparty that is not yet a customer.
 	id := createThirdpartyForRole(t, token, config.BaseURL, false, nil)
@@ -108,9 +109,10 @@ func TestAssignCustomer_Ok(t *testing.T) {
 	}
 }
 
+// When tries to apply a role into a non-existing thirdparty role.
 func TestAssignCustomer_NotFound(t *testing.T) {
 	config := helpers.LoadConfig(t)
-	token := helpers.GetAccessToken(t, config)
+	token := token
 
 	res := assignRolePost(
 		t,
@@ -129,9 +131,10 @@ func TestAssignCustomer_NotFound(t *testing.T) {
 	}
 }
 
+// Assign a customer the supplier role.
 func TestAssignSupplier_Ok(t *testing.T) {
 	config := helpers.LoadConfig(t)
-	token := helpers.GetAccessToken(t, config)
+	token := token
 
 	// Create a thirdparty that is not yet a supplier.
 	id := createThirdpartyForRole(t, token, config.BaseURL, true, nil)
@@ -153,9 +156,10 @@ func TestAssignSupplier_Ok(t *testing.T) {
 	}
 }
 
+// When tries to apply a role to a non-existing thirdparty role.
 func TestAssignSupplier_NotFound(t *testing.T) {
 	config := helpers.LoadConfig(t)
-	token := helpers.GetAccessToken(t, config)
+	token := token
 
 	res := assignRolePost(
 		t,
@@ -174,9 +178,10 @@ func TestAssignSupplier_NotFound(t *testing.T) {
 	}
 }
 
-func TestAssignCustomer_BadRequest_Repeated(t *testing.T) {
+// When tries to assign a customer same role.
+func TestAssignCustomer_Conflict_Repeated(t *testing.T) {
 	config := helpers.LoadConfig(t)
-	token := helpers.GetAccessToken(t, config)
+	token := token
 
 	// Create a thirdparty that is not yet a customer.
 	id := createThirdpartyForRole(t, token, config.BaseURL, true, nil)
@@ -191,19 +196,20 @@ func TestAssignCustomer_BadRequest_Repeated(t *testing.T) {
 
 	defer res.Body.Close()
 
-	if res.StatusCode != http.StatusBadRequest {
+	if res.StatusCode != http.StatusConflict {
 		helpers.ReadPlainTextResponse(*res, t)
 		t.Log(res)
 		t.Errorf(
-			"Expected: 400 BAD REQUEST, Gotten: %v",
+			"Expected: 407 CONFLICT, Gotten: %v",
 			res.Status,
 		)
 	}
 }
 
-func TestAssignSupplier_BadRequest_Repeated(t *testing.T) {
+// When tries to assign a supplier same role.
+func TestAssignSupplier_Conflict_Repeated(t *testing.T) {
 	config := helpers.LoadConfig(t)
-	token := helpers.GetAccessToken(t, config)
+	token := token
 
 	// Create a thirdparty that is not yet a customer.
 	id := createThirdpartyForRole(t, token, config.BaseURL, false, nil)
@@ -218,11 +224,11 @@ func TestAssignSupplier_BadRequest_Repeated(t *testing.T) {
 
 	defer res.Body.Close()
 
-	if res.StatusCode != http.StatusBadRequest {
+	if res.StatusCode != http.StatusConflict {
 		helpers.ReadPlainTextResponse(*res, t)
 		t.Log(res)
 		t.Errorf(
-			"Expected: 400 BAD REQUEST, Gotten: %v",
+			"Expected: 407 CONFLICT, Gotten: %v",
 			res.Status,
 		)
 	}

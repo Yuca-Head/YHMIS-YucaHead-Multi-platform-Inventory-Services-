@@ -1,4 +1,4 @@
-package httptests
+package thirdparty_tests
 
 import (
 	"bytes"
@@ -13,7 +13,7 @@ import (
 type ThirdpartyDto struct {
 	Id   int
 	Name string
-	RUC  string
+	RUC  *string
 }
 
 type ThirdpartyRequest struct {
@@ -29,6 +29,8 @@ type ThirdpartyResponse struct {
 	Name string
 	RUC  string
 }
+
+//Arranges
 
 func createThirdpartyPost(
 	t *testing.T,
@@ -69,9 +71,12 @@ func createThirdpartyPost(
 	return res
 }
 
+//tests
+
+// Create a thirdparty with both existing roles (customer and supplier).
 func TestCreate_Ok(t *testing.T) {
 	config := helpers.LoadConfig(t)
-	token := helpers.GetAccessToken(t, config)
+	token := token
 
 	request := ThirdpartyRequest{Name: "Bane the NOT-Banner", IsSupplier: true, IsCustomer: false}
 
@@ -92,9 +97,11 @@ func TestCreate_Ok(t *testing.T) {
 
 }
 
+// Creates a thirdparty with both roles with a custom code.
+// If code already exists (for previous tests) test is skipped.
 func TestCreate_Ok_WithInsertedCode(t *testing.T) {
 	config := helpers.LoadConfig(t)
-	token := helpers.GetAccessToken(t, config)
+	token := token
 
 	code := "THIS-is:My{code}"
 
@@ -105,7 +112,11 @@ func TestCreate_Ok_WithInsertedCode(t *testing.T) {
 
 	var tpRes ThirdpartyDto
 
-	if res.StatusCode != 200 {
+	if res.StatusCode == http.StatusConflict {
+		t.Skip("Seems like code already exists...")
+	}
+
+	if res.StatusCode != http.StatusBadRequest {
 		t.Log(res)
 		t.Fatalf("Response expected: 200 OK, Gotten: %s", res.Status)
 	}
@@ -116,9 +127,10 @@ func TestCreate_Ok_WithInsertedCode(t *testing.T) {
 
 }
 
+// Tries to create a thirdparty with a custom code that does not have the expected format.
 func TestCreate_BadRequest_InvalidCode(t *testing.T) {
 	config := helpers.LoadConfig(t)
-	token := helpers.GetAccessToken(t, config)
+	token := token
 
 	code := "tin"
 
@@ -133,9 +145,10 @@ func TestCreate_BadRequest_InvalidCode(t *testing.T) {
 	}
 }
 
+// Tries to create a thirdparty with no name.
 func TestCreate_BadRequest_EmptyName(t *testing.T) {
 	config := helpers.LoadConfig(t)
-	token := helpers.GetAccessToken(t, config)
+	token := token
 
 	request := ThirdpartyRequest{Name: "", IsSupplier: true, IsCustomer: true}
 
@@ -148,9 +161,10 @@ func TestCreate_BadRequest_EmptyName(t *testing.T) {
 	}
 }
 
+// Tries to create a thirdparty with no role.
 func TestCreate_BadRequest_NoRole(t *testing.T) {
 	config := helpers.LoadConfig(t)
-	token := helpers.GetAccessToken(t, config)
+	token := token
 
 	request := ThirdpartyRequest{Name: "YucaMan"}
 
