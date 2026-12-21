@@ -1,8 +1,8 @@
 using Microsoft.Extensions.DependencyInjection;
 using YHMIS.Product.Application.Brands.Contracts;
-using YHMIS.Product.Application.Categories.Contrats;
+using YHMIS.Product.Application.Categories.Contracts;
 using YHMIS.Product.Application.Products.Contracts;
-using YHMIS.Product.Application.UnitOfMeasure.Contracts;
+using YHMIS.Product.Application.UnitsOfMeasure.Contracts;
 using YHMIS.Product.Infrastructure.Repositories;
 
 namespace YHMIS.Product.Infrastructure;

@@ -6,6 +6,6 @@ namespace YHMIS.Product.Application.Mappers;
 public static class UnitOfMeasureMappers
 {
     public static UnitOfMeasureDto ToDto(this Domain.UnitsOfMeasure.UnitOfMeasure UM)
-    => new(UM.Key,UM.Name,UM.Abreviattion ?? "");
+    => new(UM.Key, UM.Name, UM.Abbreviation ?? "");
     
 }

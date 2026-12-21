@@ -1,7 +1,12 @@
-namespace YHMIS.Product.Application.Categories.Contrats;
+using YHMIS.Product.Domain.Categories;
+using YHMIS.Shared.Application.Abstractions;
 
-public interface ICategoryRepository
+namespace YHMIS.Product.Application.Categories.Contracts;
+
+public interface ICategoryRepository : IRepository<int, Category>
 {
-    Task<Domain.Categories.Category> AddAsync(Domain.Categories.Category category);
+    Task<int> AddAsync(Domain.Categories.Category category);
     Task<Domain.Categories.Category?> GetByIdAsync(int id); 
+    Task<bool> Exists(string name);
+    Task<bool> Exists(int id);
 }

@@ -25,7 +25,7 @@ GetSupplierProductPageHandler getProducts, AddProductHandler addProduct) : Contr
         (
             success => NoContent(),
             notFound => NotFound(),
-            alreadyExists => BadRequest("Third-party already has customer role"),
+            alreadyExists => Conflict("Third-party already has customer role"),
             error => BadRequest(error.Message)
         );
     }
@@ -39,7 +39,7 @@ GetSupplierProductPageHandler getProducts, AddProductHandler addProduct) : Contr
         (
             success => NoContent(),
             notFound => NotFound(),
-            alreadyExists => BadRequest("Third-party already has supplier role"),
+            alreadyExists => Conflict("Third-party already has supplier role"),
             error => BadRequest(error.Message)
         );
     }

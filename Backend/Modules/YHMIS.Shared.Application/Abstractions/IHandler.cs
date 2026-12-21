@@ -6,7 +6,7 @@ namespace YHMIS.Shared.Application.Abstractions;
 /// </summary>
 public interface IHandler
 {
-    bool CanSaveChanges {get; set;}
+    bool AllowedToSaveChanges {get; set;}
 
     Task SaveChangesAsync(CancellationToken cancellationToken);
 }

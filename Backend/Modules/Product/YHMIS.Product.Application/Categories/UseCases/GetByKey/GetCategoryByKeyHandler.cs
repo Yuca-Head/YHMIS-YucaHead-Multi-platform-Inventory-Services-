@@ -1,12 +1,12 @@
 using OneOf.Types;
 using OneOf;
 using YHMIS.Shared.Abstractions;
-using YHMIS.Product.Application.Categories.Contrats;
 using YHMIS.Shared.Application.Abstractions;
+using YHMIS.Product.Application.Categories.Contracts;
 
 namespace YHMIS.Product.Application.Categories.UseCases.GetByKey;
 
-public class GetCategoryByKeyHandler(ICategoryRepository repository, IUnitOfWork unitOfWork) : Handler(unitOfWork)
+public class GetCategoryByKeyHandler(ICategoryRepository repository)
 {
     public async Task<OneOf<Success<Domain.Categories.Category>,NotFound>> Get(int id)
     {

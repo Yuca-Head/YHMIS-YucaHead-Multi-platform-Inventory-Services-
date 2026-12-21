@@ -1,3 +1,3 @@
 namespace YHMIS.Shared.Application.Results;
 
-public readonly record struct AlreadyExists(string? Id);
+public readonly record struct AlreadyExists(string? Value = null, string? Property = null);

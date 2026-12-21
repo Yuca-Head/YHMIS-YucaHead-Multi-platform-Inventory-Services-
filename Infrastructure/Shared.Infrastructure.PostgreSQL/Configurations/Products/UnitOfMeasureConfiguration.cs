@@ -15,8 +15,8 @@ public sealed class UnitOfMeasureConfiguration : IEntityTypeConfiguration<T.Unit
         builder.Property(x => x.Key).HasColumnName("Id");
         builder.HasIndex(x => x.Name).IsUnique();
 
-        builder.Property(x => x.Abreviattion).HasColumnName("Abbreviation").HasMaxLength(5);
-        builder.HasIndex(x => x.Abreviattion).IsUnique().AreNullsDistinct();
+        builder.Property(x => x.Abbreviation).HasColumnName("Abbreviation").HasMaxLength(5);
+        builder.HasIndex(x => x.Abbreviation).IsUnique().AreNullsDistinct();
 
     }
 }

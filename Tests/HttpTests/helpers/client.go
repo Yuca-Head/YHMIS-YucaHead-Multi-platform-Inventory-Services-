@@ -3,6 +3,7 @@ package helpers
 import (
 	"bytes"
 	"encoding/json"
+	"fmt"
 	"io"
 	"net/http"
 	"strings"
@@ -57,35 +58,56 @@ func CreateLoginPost(
 	return res
 }
 
-func GetAccessToken(
-	t *testing.T,
-	config Config,
-) string {
-	t.Helper()
+func GetAccessToken() (string, error) {
 
-	res := CreateLoginPost(
-		t,
-		config.BaseURL,
-		config.TestEmail,
-		config.TestPassword,
+	config := LoadConfig(nil)
+
+	payload := map[string]string{
+		"email":    config.TestEmail,
+		"password": config.TestPassword,
+	}
+
+	body, err := json.Marshal(payload)
+	if err != nil {
+		return "", err
+	}
+
+	req, err := http.NewRequest(
+		http.MethodPost,
+		strings.TrimRight(config.BaseURL, "/")+"/api/auth/login",
+		bytes.NewBuffer(body),
 	)
+
+	if err != nil {
+		return "", err
+	}
+
+	req.Header.Set("Content-Type", "application/json")
+
+	client := &http.Client{
+		Timeout: 10 * time.Second,
+	}
+
+	res, err := client.Do(req)
+	if err != nil {
+		return "", err
+	}
+
 	defer res.Body.Close()
 
 	if res.StatusCode != http.StatusOK {
-		t.Fatalf(
-			"Expected %d, got %d",
+		return "", fmt.Errorf("Expected %d, got %d",
 			http.StatusOK,
-			res.StatusCode,
-		)
+			res.StatusCode)
 	}
 
 	var loginResponse LoginResponse
 
 	if err := json.NewDecoder(res.Body).Decode(&loginResponse); err != nil {
-		t.Fatalf("Invalid response JSON: %v", err)
+		return "", err
 	}
 
-	return loginResponse.AccessToken
+	return loginResponse.AccessToken, nil
 }
 
 func ReadPlainTextResponse(res http.Response, t *testing.T) {
